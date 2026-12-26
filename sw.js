@@ -1,5 +1,22 @@
-const CACHE = "smartread-v1.1.0";
-const ASSETS = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "smartread-v2.0.0";
+const ASSETS = [
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "mascot/pagewise-3d-main-transparent.webp",
+  "mascot/pagewise-exam.webp",
+  "mascot/pagewise-novel.webp",
+  "mascot/pagewise-children.webp",
+  "mascot/pagewise-christian.webp",
+  "mascot/pagewise-logo.svg",
+  "mascot/pagewise-logo-on-dark.svg",
+  "mascot/favicon-32.png",
+  "mascot/favicon-16.png",
+  "mascot/apple-touch-icon.png",
+  "mascot/icon-512.png",
+  "mascot/icon-192.png",
+  "mascot/icon-180.png"
+];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
