@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pagewise logo monochrome">
+  <defs><mask id="m">
+    <rect width="512" height="512" fill="black"/>
+    <circle cx="88" cy="286" r="30" fill="white"/>
+    <circle cx="424" cy="286" r="30" fill="white"/>
+    <path d="M92 132 C148 106 208 106 256 142 C304 106 364 106 420 132 L420 388 C364 362 304 362 256 398 C208 362 148 362 92 388 Z" fill="white"/>
+    <path d="M120 156 C166 136 214 138 256 170 C298 138 346 136 392 156 L392 360 C346 342 298 344 256 376 C214 344 166 342 120 360 Z" fill="black"/>
+    <path d="M318 330 L362 330 L362 440 L340 414 L318 440 Z" fill="white"/>
+  </mask></defs>
+  <rect width="512" height="512" fill="#FFFFFF" mask="url(#m)"/>
+  <line x1="256" y1="170" x2="256" y2="376" stroke="#FFFFFF" stroke-width="6"/>
+  <g fill="#FFFFFF" stroke="#FFFFFF"><circle cx="198" cy="242" r="17"/><circle cx="314" cy="242" r="17"/><path d="M232 262 A30 30 0 0 0 280 262" fill="none" stroke-width="10" stroke-linecap="round"/></g>
+</svg>
