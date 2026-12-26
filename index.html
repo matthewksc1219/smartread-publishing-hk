@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>智閱出版 SmartRead Publishing</title>
+<meta name="description" content="智閱出版 SmartRead Publishing：一本一世界，慢慢讀，讀得明。免費工具書、考試精讀電子書、科技教學書。">
+<meta name="theme-color" content="#123c33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --paper:#faf5ea; --paper2:#f3ead8; --card:#fffdf7; --ink:#1d2b26; --muted:#5c6b63;
+  --green:#123c33; --green2:#1c5a4a; --amber:#d97706; --amber2:#f59e0b; --line:#e3d7bd;
+  --radius:16px; --fs:18px; --tap:52px;
+}
+body.advanced{--fs:16px; --tap:42px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.65;
+  font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3,.serif{font-family:"Songti TC","PMingLiU","Noto Serif TC",Georgia,serif;line-height:1.3}
+a{color:var(--green2)}
+:focus-visible{outline:3px solid var(--amber2);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--green);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:0}
+header.top{position:sticky;top:0;z-index:40;background:rgba(250,245,234,.98);border-bottom:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){
+  .logo small{display:none}.logo b{font-size:1.05rem}.logo img{width:32px;height:32px}
+  .top-in{padding:.45rem .6rem;gap:.4rem}
+  select,.mode-btn{font-size:.82rem;min-height:36px;padding:.2rem .5rem}
+}
+.top-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);min-width:0}
+.logo img{width:40px;height:40px}
+.logo b{font-family:"Songti TC","Noto Serif TC",serif;font-size:1.25rem;white-space:nowrap}
+.logo small{display:block;color:var(--muted);font-size:.68rem;letter-spacing:.08em}
+.top-tools{margin-left:auto;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+select,.mode-btn{font:inherit;font-size:.92rem;min-height:40px;border:1.5px solid var(--green2);border-radius:999px;background:var(--card);color:var(--green);padding:.3rem .8rem;cursor:pointer}
+.mode-btn[aria-pressed="true"]{background:var(--green);color:#fff}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--green);display:flex;
+  padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 14px rgba(18,60,51,.25)}
+nav.tabs button{flex:1;background:none;border:0;color:#cfe3da;font:inherit;font-size:.86rem;min-height:62px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.35rem .1rem}
+nav.tabs button .ic{font-size:1.25rem;line-height:1}
+nav.tabs button[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 3px 0 var(--amber2)}
+main{max-width:1100px;margin:auto;padding:1rem 1rem 2.5rem}
+section.page{display:none}
+section.page.active{display:block}
+.hero{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 70%);color:#fdf8ec;border-radius:22px;
+  padding:1.6rem 1.4rem;position:relative;overflow:hidden}
+.hero::after{content:"閱";position:absolute;right:-.15em;bottom:-.35em;font-family:"Songti TC",serif;
+  font-size:11rem;color:rgba(255,255,255,.07);line-height:1;pointer-events:none}
+.hero h1{margin:.2rem 0 .4rem;font-size:clamp(1.7rem,6vw,2.6rem)}
+.hero .slogan{font-size:1.15rem;color:#f6d9a8;margin:0 0 .6rem}
+.hero p{max-width:38em;margin:.3rem 0 1rem}
+.eyebrow{letter-spacing:.18em;font-size:.78rem;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0}
+.hero .eyebrow{color:var(--amber2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:var(--tap);
+  padding:.55rem 1.25rem;border-radius:999px;border:2px solid var(--green);background:var(--green);color:#fff;
+  font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.amber{background:var(--amber);border-color:var(--amber)}
+.btn.ghost{background:transparent;color:var(--green)}
+.hero .btn.ghost{color:#fdf8ec;border-color:#fdf8ec}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap}
+h2.sec{font-size:1.55rem;margin:1.8rem 0 .3rem;color:var(--green)}
+.sec-sub{color:var(--muted);margin:.1rem 0 1rem}
+.free-zone{background:linear-gradient(180deg,#fff6e0,#fffdf7);border:2px solid var(--amber2);border-radius:22px;padding:1.2rem;margin-top:1.2rem}
+.free-zone h2{margin:.1rem 0 .3rem;color:#92400e;font-size:1.6rem}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin-top:1rem}
+.cat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem;text-align:left;font:inherit;cursor:pointer;color:var(--ink);width:100%}
+.cat-card:hover{border-color:var(--amber)}
+.cat-card .ic{font-size:1.7rem;display:block}
+.cat-card b{display:block;margin:.25rem 0 .15rem}
+.cat-card span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;margin-top:1rem}
+body.advanced .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.book{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:1rem;color:#fff;position:relative}
+.cover::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;pointer-events:none}
+.cover .glyph{font-family:"Songti TC",serif;font-size:2.6rem;line-height:1.1}
+.cover .ct{font-family:"Songti TC",serif;font-weight:700;font-size:1.05rem;margin-top:.35rem;max-width:90%}
+.cover .cs{font-size:.75rem;letter-spacing:.14em;opacity:.9}
+.book-body{padding:.9rem 1rem 1.05rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.book-body h3{margin:0;font-size:1.12rem}
+.book-body p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:.12rem .6rem;border-radius:999px;background:var(--paper2);color:var(--green)}
+.badge.free{background:#dcfce7;color:#166534}.badge.preview{background:#fef3c7;color:#92400e}
+.badge.soon{background:#e0e7ff;color:#3730a3}.badge.prep{background:#f3f4f6;color:#4b5563}
+.meta{display:none;color:var(--muted);font-size:.85rem}
+body.advanced .meta{display:block}
+.book-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.book-actions .btn{min-height:44px;padding:.4rem 1rem;font-size:.95rem}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.search-row input{flex:1;min-width:200px;font:inherit;min-height:var(--tap);padding:.5rem 1rem;border:1.5px solid var(--green2);border-radius:999px;background:var(--card);color:var(--ink)}
+.filter-group{margin-top:.9rem}
+.filter-group>span{font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.chips{display:flex;gap:.45rem;overflow-x:auto;padding:.4rem .1rem .55rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;font:inherit;font-size:.92rem;min-height:42px;padding:.3rem .95rem;border-radius:999px;
+  border:1.5px solid var(--green2);background:var(--card);color:var(--green);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);color:#fff}
+.chip.free-chip{border-color:var(--amber);color:#92400e}
+.chip.free-chip[aria-pressed="true"]{background:var(--amber);color:#fff}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:1.4rem;text-align:center;color:var(--muted);margin-top:1rem}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+.trust article,.line-card,.link-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.trust h3,.line-card h3,.link-card h3{margin:.2rem 0 .4rem;color:var(--green)}
+.trust p,.line-card p,.link-card p{margin:0;color:var(--muted)}
+.big-note{font-size:1.12rem;background:var(--paper2);border-radius:var(--radius);padding:1rem 1.2rem;margin-top:1rem}
+footer{max-width:1100px;margin:auto;padding:0 1rem 2rem;color:var(--muted);font-size:.9rem}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(560px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(18,60,51,.55)}
+.dlg-in{padding:1.4rem}
+.dlg-in h3{margin:.4rem 0;font-size:1.4rem;color:var(--green)}
+@media (min-width:860px){
+  body{padding-bottom:0}
+  nav.tabs{position:static;background:transparent;box-shadow:none;max-width:1100px;margin:auto;padding:0 1rem}
+  nav.tabs button{flex:0 0 auto;flex-direction:row;color:var(--green);min-height:48px;padding:.4rem 1.1rem;border-radius:999px 999px 0 0;font-size:1rem}
+  nav.tabs button[aria-selected="true"]{background:var(--green);color:#fff;box-shadow:none}
+  .tabs-wrap{border-bottom:2px solid var(--green);background:var(--paper)}
+}
+@media (max-width:859px){.tabs-wrap{display:contents}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#" id="logoHome" aria-label="智閱出版 SmartRead Publishing">
+      <img src="icons/icon.svg" alt="" width="40" height="40">
+      <span><b data-i18n="brand">智閱出版</b><small>SMARTREAD PUBLISHING</small></span>
+    </a>
+    <div class="top-tools">
+      <label class="sr" for="langSel" data-i18n="langLabel">語言</label>
+      <select id="langSel" aria-label="Language">
+        <option value="zh">繁體中文</option>
+        <option value="cn">简体中文</option>
+        <option value="en">English</option>
+      </select>
+      <button class="mode-btn" id="modeBtn" type="button" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="tabs-wrap">
+  <nav class="tabs" role="tablist" aria-label="Main">
+    <button role="tab" data-tab="home" aria-selected="true"><span class="ic" aria-hidden="true">⌂</span><span data-i18n="tabHome">首頁</span></button>
+    <button role="tab" data-tab="library" aria-selected="false"><span class="ic" aria-hidden="true">▦</span><span data-i18n="tabLibrary">書庫</span></button>
+    <button role="tab" data-tab="free" aria-selected="false"><span class="ic" aria-hidden="true">✿</span><span data-i18n="tabFree">免費小書</span></button>
+    <button role="tab" data-tab="lines" aria-selected="false"><span class="ic" aria-hidden="true">☰</span><span data-i18n="tabLines">四條線</span></button>
+    <button role="tab" data-tab="links" aria-selected="false"><span class="ic" aria-hidden="true">↗</span><span data-i18n="tabLinks">互連</span></button>
+  </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="page active" id="page-home" aria-labelledby="homeH"></section>
+  <section class="page" id="page-library" aria-labelledby="libH"></section>
+  <section class="page" id="page-free" aria-labelledby="freeH"></section>
+  <section class="page" id="page-lines" aria-labelledby="linesH"></section>
+  <section class="page" id="page-links" aria-labelledby="linksH"></section>
+</main>
+<footer id="siteFooter"></footer>
+<dialog id="bookDlg" aria-labelledby="dlgTitle"><div class="dlg-in" id="dlgIn"></div></dialog>
+<script>
+"use strict";
+const STR={
+zh:{skip:"跳到主要內容",brand:"智閱出版",langLabel:"語言",tabHome:"首頁",tabLibrary:"書庫",tabFree:"免費小書",tabLines:"四條線",tabLinks:"互連",
+modeGeneral:"一般模式",modeAdvanced:"進階模式",modeToAdvanced:"切換進階模式",modeToGeneral:"切換一般模式",
+eyebrow:"香港原創電子書",heroTitle:"智閱出版",slogan:"一本一世界，慢慢讀，讀得明。",
+heroText:"我哋做俾香港人睇嘅電子書：免費工具書幫你一步步學識日常科技，考試精讀幫你由零開始溫書，仲有小說、兒童同基督教書籍陸續籌備。冇廣告，下載唔使登入，唔收集個人資料。",
+heroFree:"去免費專區",heroLibrary:"逛書庫",
+freeZoneTitle:"免費專區",freeZoneSub:"免費工具書係我哋嘅宣傳主力：六大類、每類一本門面書，大字一步步，學完做到一件作品。唔使登入、唔使俾錢，直接下載。",
+freeMonthly:"每月加 4 本新免費工具書，六類輪住出，慢慢儲成一個免費工具書庫。",
+viewAllFree:"睇晒免費小書",download:"免費下載 PDF",previewDl:"下載試閱 PDF",details:"詳情",close:"關閉",
+featuredTitle:"精選試閱",featuredSub:"付費書推出之前，先免費試閱第一章，啱先再考慮。",
+linesTitle:"四條出版線",linesSub:"考試、小說、兒童、基督教，四條線各自專心做好書。",
+trustTitle:"點解信得過",trustSub:"講清楚、唔誇大，係我哋嘅出版原則。",
+trust1t:"非官方出版，標示清楚",trust1p:"考試同科技教學書全部標明非官方出版，唔冒充官方教材，內容以官方考綱同最新介面為準。",
+trust2t:"嚴禁 exam dumps",trust2p:"考試書全部原創題目同講解，唔用洩漏試題，唔保證合格，只幫你真係學識。",
+trust3t:"免費教材維持免費",trust3p:"免費小書同免費課程教材唔會變收費；付費書賣嘅係新編輯增值，唔係包裝免費嘢出售。",
+trust4t:"冇廣告、唔追蹤",trust4p:"全站冇廣告、冇追蹤碼，下載唔使登入，唔收集個人資料換下載。",
+libTitle:"公開電子書庫",libSub:"免費小書、免費試閱同即將推出目錄，一齊喺度搵。付費書未定價、未收款住，只標即將推出。",
+searchPh:"搜尋書名、分類或關鍵字…",searchLabel:"搜尋書庫",
+grpStatus:"狀態",grpShelf:"書庫分類",grpFree:"免費專區六類",
+fAll:"全部",fFree:"免費下載",fPreview:"免費試閱",fSoon:"即將推出",
+catExam:"公開考試",catTech:"科技教學",catNovel:"小說",catChildren:"兒童",catChristian:"基督教",
+fcLife:"生活",fcGovmed:"政府醫療",fcWallet:"錢包交通",fcCreative:"創作 AI",fcSafety:"安全防騙",fcMobile:"手機基本",
+fcLifeD:"日常起居、家居同生活小工具",fcGovmedD:"政府服務同醫療預約，官方步驟",fcWalletD:"電子錢包同交通出行，安全紅線",
+fcCreativeD:"AI 創作同設計工具，一步步做作品",fcSafetyD:"防騙、密碼同私隱，守護自己",fcMobileD:"手機基本操作，新手長者啱用",
+stFree:"免費下載",stPreview:"免費試閱",stSoon:"即將推出",stPrep:"籌備中",
+noResult:"搵唔到符合嘅書，試下其他關鍵字或者揀「全部」。",
+resultCount:"共 {n} 本／項",
+freeTitle:"免費小書・一本學識",freeSub:"一本一主題，約 15–25 頁，大字一步步，學完做到一件作品。專為長者同新手而寫：慢慢嚟，撳錯唔會整壞。",
+freeHowT:"點樣用免費小書？",freeHow:"撳「免費下載 PDF」就即刻下載，唔使登入、唔使留電郵。可以喺手機放大睇，或者列印出嚟貼喺雪櫃慢慢跟住做。家人陪學都好啱。",
+freeFirstT:"首批四本",freeFirst:"首批係 WhatsApp、Zoom、Canva、微信；之後免費工具書擴大到六類——生活、政府醫療、錢包交通、創作 AI、安全防騙、手機基本，每類一本門面書，每月加 4 本。",
+freeSafeT:"安全承諾",freeSafe:"涉及政府、醫療、錢包嘅書，只教官方步驟同安全紅線：唔俾驗證碼、唔俾密碼、唔撳陌生連結。介面改版會免費更新。",
+linesPageTitle:"四條出版線",linesPageSub:"每條線有自己嘅編輯把關，品牌同書目分開陳列，唔混淆。",
+lineExamT:"公開考試線",lineExamP:"配合科技台《公開考試溫習精讀班》，逐個考試出電子書，分冊出版：主線、深入、模擬考試。由零基礎講起，圖解、對照表、原創題解、錯題診所齊全。第一站係 AZ-802 三冊，EP1 試閱已經可以免費下載。",
+lineExamS:"進行中：AZ-802 第一冊試水溫",
+lineNovelT:"小說線",lineNovelP:"原創同公版經典改寫小說，編寫、插圖、排版、校對、有聲書、發行六個部門分工。書目籌備中，未有書名之前唔虛構陳列。",
+lineNovelS:"籌備中",
+lineChildT:"兒童線",lineChildP:"按年齡分層嘅兒童書：繪本、故事同學習小書，大字、溫暖、零負面情緒，俾家長陪小朋友一齊讀。",
+lineChildS:"籌備中",
+lineChrT:"基督教線",lineChrP:"基督教書籍專區：經文忠實、改編唔冒充原話，適合個人靈修、家庭同小組一齊讀。",
+lineChrS:"籌備中",
+linksTitle:"互連・自家項目",linksSub:"智閱出版同以下自家項目互相導流，全部標明係自家項目，唔扮第三方推薦。",
+link1t:"老友記數碼學堂",link1p:"長者免費數碼課程，14 個軟件、56 堂教材免費下載。免費小書嘅課堂版喺嗰度。",
+link2t:"AI 電視網絡 HK",link2p:"新聞台同科技台網站，節目重溫、溫習筆記 PDF 下載，智閱專區入口喺資訊科技區。",
+link3t:"學 AI・用科技 HK（YouTube）",link3p:"科技台頻道：公開考試溫習精讀班、平台一步步教學，同智閱考試書互相配合。",
+visit:"前往網站",ownProject:"自家項目",
+footer:"智閱出版 SmartRead Publishing・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費下載唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
+metaPages:"頁數",metaFormat:"格式",metaStatus:"狀態",metaCats:"分類",
+facadePrep:"門面書籌備中",facadeReady:"門面書已上架",browseCat:"睇呢類書"},
+cn:{skip:"跳到主要内容",brand:"智阅出版",langLabel:"语言",tabHome:"首页",tabLibrary:"书库",tabFree:"免费小书",tabLines:"四条线",tabLinks:"互连",
+modeGeneral:"一般模式",modeAdvanced:"进阶模式",modeToAdvanced:"切换进阶模式",modeToGeneral:"切换一般模式",
+eyebrow:"香港原创电子书",heroTitle:"智阅出版",slogan:"一本一世界，慢慢读，读得明。",
+heroText:"我们做给香港人看的电子书：免费工具书帮你一步步学会日常科技，考试精读帮你从零开始温习，还有小说、儿童和基督教书籍陆续筹备。没有广告，下载不用登录，不收集个人资料。",
+heroFree:"去免费专区",heroLibrary:"逛书库",
+freeZoneTitle:"免费专区",freeZoneSub:"免费工具书是我们的宣传主力：六大类、每类一本门面书，大字一步步，学完做到一件作品。不用登录、不用付钱，直接下载。",
+freeMonthly:"每月加 4 本新免费工具书，六类轮流出，慢慢储成一个免费工具书库。",
+viewAllFree:"看全部免费小书",download:"免费下载 PDF",previewDl:"下载试阅 PDF",details:"详情",close:"关闭",
+featuredTitle:"精选试阅",featuredSub:"付费书推出之前，先免费试阅第一章，合适再考虑。",
+linesTitle:"四条出版线",linesSub:"考试、小说、儿童、基督教，四条线各自专心做好书。",
+trustTitle:"为什么信得过",trustSub:"讲清楚、不夸大，是我们的出版原则。",
+trust1t:"非官方出版，标示清楚",trust1p:"考试和科技教学书全部标明非官方出版，不冒充官方教材，内容以官方考纲和最新界面为准。",
+trust2t:"严禁 exam dumps",trust2p:"考试书全部原创题目和讲解，不用泄漏试题，不保证合格，只帮你真正学会。",
+trust3t:"免费教材维持免费",trust3p:"免费小书和免费课程教材不会变收费；付费书卖的是新编辑增值，不是包装免费东西出售。",
+trust4t:"没有广告、不追踪",trust4p:"全站没有广告、没有追踪码，下载不用登录，不收集个人资料换下载。",
+libTitle:"公开电子书库",libSub:"免费小书、免费试阅和即将推出目录，都在这里找。付费书未定价、未收款，只标即将推出。",
+searchPh:"搜寻书名、分类或关键字…",searchLabel:"搜寻书库",
+grpStatus:"状态",grpShelf:"书库分类",grpFree:"免费专区六类",
+fAll:"全部",fFree:"免费下载",fPreview:"免费试阅",fSoon:"即将推出",
+catExam:"公开考试",catTech:"科技教学",catNovel:"小说",catChildren:"儿童",catChristian:"基督教",
+fcLife:"生活",fcGovmed:"政府医疗",fcWallet:"钱包交通",fcCreative:"创作 AI",fcSafety:"安全防骗",fcMobile:"手机基本",
+fcLifeD:"日常起居、家居和生活小工具",fcGovmedD:"政府服务和医疗预约，官方步骤",fcWalletD:"电子钱包和交通出行，安全红线",
+fcCreativeD:"AI 创作和设计工具，一步步做作品",fcSafetyD:"防骗、密码和隐私，守护自己",fcMobileD:"手机基本操作，新手长者适用",
+stFree:"免费下载",stPreview:"免费试阅",stSoon:"即将推出",stPrep:"筹备中",
+noResult:"找不到符合的书，试试其他关键字或者选「全部」。",
+resultCount:"共 {n} 本／项",
+freeTitle:"免费小书・一本学会",freeSub:"一本一主题，约 15–25 页，大字一步步，学完做到一件作品。专为长者和新手而写：慢慢来，按错不会弄坏。",
+freeHowT:"怎样用免费小书？",freeHow:"按「免费下载 PDF」就立刻下载，不用登录、不用留电邮。可以在手机放大看，或者打印出来贴在雪柜慢慢跟着做。家人陪学也合适。",
+freeFirstT:"首批四本",freeFirst:"首批是 WhatsApp、Zoom、Canva、微信；之后免费工具书扩大到六类——生活、政府医疗、钱包交通、创作 AI、安全防骗、手机基本，每类一本门面书，每月加 4 本。",
+freeSafeT:"安全承诺",freeSafe:"涉及政府、医疗、钱包的书，只教官方步骤和安全红线：不给验证码、不给密码、不按陌生链接。界面改版会免费更新。",
+linesPageTitle:"四条出版线",linesPageSub:"每条线有自己的编辑把关，品牌和书目分开陈列，不混淆。",
+lineExamT:"公开考试线",lineExamP:"配合科技台《公开考试温习精读班》，逐个考试出电子书，分册出版：主线、深入、模拟考试。从零基础讲起，图解、对照表、原创题解、错题诊所齐全。第一站是 AZ-802 三册，EP1 试阅已经可以免费下载。",
+lineExamS:"进行中：AZ-802 第一册试水温",
+lineNovelT:"小说线",lineNovelP:"原创和公版经典改写小说，编写、插图、排版、校对、有声书、发行六个部门分工。书目筹备中，未有书名之前不虚构陈列。",
+lineNovelS:"筹备中",
+lineChildT:"儿童线",lineChildP:"按年龄分层的儿童书：绘本、故事和学习小书，大字、温暖、零负面情绪，让家长陪小朋友一起读。",
+lineChildS:"筹备中",
+lineChrT:"基督教线",lineChrP:"基督教书籍专区：经文忠实、改编不冒充原话，适合个人灵修、家庭和小组一起读。",
+lineChrS:"筹备中",
+linksTitle:"互连・自家项目",linksSub:"智阅出版和以下自家项目互相导流，全部标明是自家项目，不扮第三方推荐。",
+link1t:"老友记数码学堂",link1p:"长者免费数码课程，14 个软件、56 堂教材免费下载。免费小书的课堂版在那里。",
+link2t:"AI 电视网络 HK",link2p:"新闻台和科技台网站，节目重温、温习笔记 PDF 下载，智阅专区入口在资讯科技区。",
+link3t:"学 AI・用科技 HK（YouTube）",link3p:"科技台频道：公开考试温习精读班、平台一步步教学，和智阅考试书互相配合。",
+visit:"前往网站",ownProject:"自家项目",
+footer:"智阅出版 SmartRead Publishing・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费下载不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
+metaPages:"页数",metaFormat:"格式",metaStatus:"状态",metaCats:"分类",
+facadePrep:"门面书筹备中",facadeReady:"门面书已上架",browseCat:"看这类书"},
+en:{skip:"Skip to main content",brand:"SmartRead",langLabel:"Language",tabHome:"Home",tabLibrary:"Library",tabFree:"Free Books",tabLines:"Four Lines",tabLinks:"Links",
+modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",modeToAdvanced:"Switch to advanced mode",modeToGeneral:"Switch to simple mode",
+eyebrow:"Original Hong Kong ebooks",heroTitle:"SmartRead Publishing",slogan:"One book, one world — read slowly, read clearly.",
+heroText:"Ebooks made for Hong Kong readers: free how-to booklets that teach everyday tech step by step, exam study ebooks that start from zero, plus fiction, children's and Christian books in preparation. No ads, no sign-in to download, no personal data collected.",
+heroFree:"Go to Free Zone",heroLibrary:"Browse library",
+freeZoneTitle:"Free Zone",freeZoneSub:"Free how-to booklets are our flagship promotion: six categories, one showcase book each, large print, step by step, finish with something you made. No sign-in, no payment — just download.",
+freeMonthly:"Four new free booklets every month across the six categories, building a free how-to library over time.",
+viewAllFree:"See all free booklets",download:"Free PDF download",previewDl:"Download preview PDF",details:"Details",close:"Close",
+featuredTitle:"Featured previews",featuredSub:"Read chapter one free before any paid book launches.",
+linesTitle:"Four publishing lines",linesSub:"Exams, fiction, children and Christian books — each line focused on doing its books well.",
+trustTitle:"Why you can trust us",trustSub:"Clear labelling, no exaggeration — our publishing principles.",
+trust1t:"Unofficial, clearly labelled",trust1p:"Exam and tech how-to books are all labelled unofficial publications. We never pose as official material; content follows official syllabuses and current interfaces.",
+trust2t:"No exam dumps, ever",trust2p:"All exam questions and explanations are original. No leaked papers, no pass guarantees — just real learning.",
+trust3t:"Free stays free",trust3p:"Free booklets and free course material will not become paid. Paid books sell new editorial value, not repackaged free content.",
+trust4t:"No ads, no tracking",trust4p:"No ads and no trackers anywhere on this site. Downloads need no sign-in and no personal data.",
+libTitle:"Public ebook library",libSub:"Free booklets, free previews and the coming-soon catalogue in one place. Paid books are not priced or sold yet — marked coming soon only.",
+searchPh:"Search titles, categories or keywords…",searchLabel:"Search the library",
+grpStatus:"Status",grpShelf:"Library shelves",grpFree:"Free Zone — six categories",
+fAll:"All",fFree:"Free download",fPreview:"Free preview",fSoon:"Coming soon",
+catExam:"Public exams",catTech:"Tech how-to",catNovel:"Fiction",catChildren:"Children",catChristian:"Christian",
+fcLife:"Daily Life",fcGovmed:"Gov & Health",fcWallet:"Wallet & Transport",fcCreative:"Creative AI",fcSafety:"Safety & Scams",fcMobile:"Phone Basics",
+fcLifeD:"Home and everyday living tools",fcGovmedD:"Government services and medical bookings, official steps",fcWalletD:"E-wallets and getting around, with safety red lines",
+fcCreativeD:"AI creation and design tools, make something step by step",fcSafetyD:"Scam prevention, passwords and privacy",fcMobileD:"Phone basics for beginners and seniors",
+stFree:"Free download",stPreview:"Free preview",stSoon:"Coming soon",stPrep:"In preparation",
+noResult:"No books match. Try another keyword or choose “All”.",
+resultCount:"{n} item(s)",
+freeTitle:"Free Booklets — Learn One Thing",freeSub:"One booklet, one topic, about 15–25 pages, large print, step by step, ending with something you made. Written for seniors and beginners: take your time, a wrong tap breaks nothing.",
+freeHowT:"How to use a free booklet",freeHow:"Tap “Free PDF download” and it downloads at once — no sign-in, no email. Zoom in on your phone, or print it and stick it on the fridge to follow slowly. Great for learning with family.",
+freeFirstT:"First four booklets",freeFirst:"The first four are WhatsApp, Zoom, Canva and WeChat. The free series then expands to six categories — Daily Life, Gov & Health, Wallet & Transport, Creative AI, Safety & Scams, Phone Basics — one showcase book per category, four new booklets a month.",
+freeSafeT:"Safety promise",freeSafe:"Books touching government, health or wallets teach official steps and safety red lines only: never share verification codes or passwords, never tap unknown links. Interface changes get free updates.",
+linesPageTitle:"Four publishing lines",linesPageSub:"Each line has its own editorial care, with brands and catalogues kept clearly separate.",
+lineExamT:"Public Exams line",lineExamP:"Paired with the tech channel's exam study series, one ebook set per exam in volumes: core, deep-dive and mock exams. From zero basics, with diagrams, comparison tables, original worked questions and mistake clinics. First stop: AZ-802 in three volumes; the EP1 preview is free to download now.",
+lineExamS:"In progress: AZ-802 Volume 1 pilot",
+lineNovelT:"Fiction line",lineNovelP:"Original fiction and public-domain classics retold, with writing, illustration, typesetting, proofreading, audiobook and distribution teams. Catalogue in preparation — no invented titles shown before they exist.",
+lineNovelS:"In preparation",
+lineChildT:"Children's line",lineChildP:"Age-banded children's books: picture books, stories and learning booklets — large print, warm, zero negative emotions, for parents to read with children.",
+lineChildS:"In preparation",
+lineChrT:"Christian line",lineChrP:"A Christian books section: faithful to Scripture, adaptations never passed off as the original words, for personal devotion, families and small groups.",
+lineChrS:"In preparation",
+linksTitle:"Links — our own projects",linksSub:"SmartRead cross-links with these projects of ours, all labelled as our own — never disguised as third-party recommendations.",
+link1t:"Senior Digital Academy",link1p:"Free digital courses for seniors: 14 apps, 56 lessons, free materials. The classroom version of our free booklets lives there.",
+link2t:"AI TV Network HK",link2p:"News and tech channel website: programme catch-up, study-note PDFs, and the SmartRead section under Info Tech.",
+link3t:"Learn AI・Use Tech HK (YouTube)",link3p:"Tech channel: exam study series and step-by-step platform tutorials that pair with SmartRead exam books.",
+visit:"Visit site",ownProject:"Our project",
+footer:"SmartRead Publishing — one book, one world. No ads, no tracking; free downloads need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
+metaPages:"Pages",metaFormat:"Format",metaStatus:"Status",metaCats:"Categories",
+facadePrep:"Showcase book in preparation",facadeReady:"Showcase book available",browseCat:"Browse this category"}};
+const FREECATS=[
+ {id:"life",icon:"⌂",nameKey:"fcLife",descKey:"fcLifeD",color:"#b45309"},
+ {id:"govmed",icon:"✚",nameKey:"fcGovmed",descKey:"fcGovmedD",color:"#0f766e"},
+ {id:"wallet",icon:"▣",nameKey:"fcWallet",descKey:"fcWalletD",color:"#1d4ed8"},
+ {id:"creative",icon:"✦",nameKey:"fcCreative",descKey:"fcCreativeD",color:"#7c3aed"},
+ {id:"safety",icon:"⛨",nameKey:"fcSafety",descKey:"fcSafetyD",color:"#b91c1c"},
+ {id:"mobile",icon:"▯",nameKey:"fcMobile",descKey:"fcMobileD",color:"#166534"}];
+const SHELVES=[{id:"exam",nameKey:"catExam"},{id:"tech",nameKey:"catTech"},{id:"novel",nameKey:"catNovel"},
+ {id:"children",nameKey:"catChildren"},{id:"christian",nameKey:"catChristian"}];
+function L(zh,cn,en){return{zh,cn,en}}
+const BOOKS=[
+{id:"whatsapp",status:"free",cats:["tech","mobile"],glyph:"訊",color:"#166534",file:"files/whatsapp-free-book.pdf",pages:"19",format:"PDF",
+ title:L("一本學識 WhatsApp","一本学会 WhatsApp","Learn WhatsApp in One Booklet"),
+ desc:L("免費小書首本：打字、語音、傳相、視像、防騙，一步步做到一條圖文早晨訊息俾家人。大字版，長者新手啱用。",
+        "免费小书首本：打字、语音、传相、视像、防骗，一步步做到一条图文早晨讯息给家人。大字版，长者新手适用。",
+        "First free booklet: typing, voice messages, photos, video calls and scam safety — step by step to sending a photo greeting to family. Large print for seniors and beginners.")},
+{id:"az802-ep1",status:"preview",cats:["exam"],glyph:"考",color:"#123c33",file:"files/az802-ep1-preview.pdf",pages:"EP1",format:"PDF",
+ title:L("AZ-802 精讀電子書・EP1 免費試閱","AZ-802 精读电子书・EP1 免费试阅","AZ-802 Study Ebook — EP1 Free Preview"),
+ desc:L("公開考試溫習精讀班電子書試閱：全科地圖、學習方法同第一課內容。非官方出版，嚴禁 exam dumps。",
+        "公开考试温习精读班电子书试阅：全科地图、学习方法和第一课内容。非官方出版，严禁 exam dumps。",
+        "Preview of the exam study ebook: full subject map, study method and lesson one. Unofficial publication; no exam dumps.")},
+{id:"canva-ch1",status:"preview",cats:["tech","creative"],glyph:"畫",color:"#7c3aed",file:"files/canva-ch1-preview.pdf",pages:"Ch.1",format:"PDF",
+ title:L("Canva 一步步・第一章免費試閱","Canva 一步步・第一章免费试阅","Canva Step by Step — Chapter 1 Free Preview"),
+ desc:L("由零開始學 Canva 做設計：認識畫面、開第一個作品。非官方出版，介面以官方最新版為準。",
+        "从零开始学 Canva 做设计：认识画面、开第一个作品。非官方出版，界面以官方最新版为准。",
+        "Learn Canva design from zero: know the screen, start your first project. Unofficial; interfaces follow the latest official version.")},
+{id:"zoom",status:"soon",cats:["tech","mobile"],glyph:"視",color:"#1d4ed8",pages:"15–25",format:"PDF",
+ title:L("一本學識 Zoom（免費小書）","一本学会 Zoom（免费小书）","Learn Zoom in One Booklet (Free)"),
+ desc:L("首批免費小書之一：成功入一堂視像課、開鏡頭講一句。製作中，完成即免費下載。",
+        "首批免费小书之一：成功入一堂视像课、开镜头讲一句。制作中，完成即免费下载。",
+        "One of the first free booklets: join a video class and say hello on camera. In production; free download when ready.")},
+{id:"wechat",status:"soon",cats:["tech","mobile"],glyph:"聊",color:"#0f766e",pages:"15–25",format:"PDF",
+ title:L("一本學識微信（免費小書）","一本学会微信（免费小书）","Learn WeChat in One Booklet (Free)"),
+ desc:L("首批免費小書之一：傳相俾內地家人、朋友圈出帖，連安全提醒。製作中。",
+        "首批免费小书之一：传相给内地家人、朋友圈发帖，连安全提醒。制作中。",
+        "One of the first free booklets: send photos to family on the mainland and post to Moments, with safety tips. In production.")},
+{id:"canva-free",status:"soon",cats:["tech","creative"],glyph:"卡",color:"#9333ea",pages:"15–25",format:"PDF",
+ title:L("一本學識 Canva（免費小書）","一本学会 Canva（免费小书）","Learn Canva in One Booklet (Free)"),
+ desc:L("首批免費小書之一：做到一張生日邀請卡／心意卡。製作中；第一章試閱已可下載。",
+        "首批免费小书之一：做到一张生日邀请卡／心意卡。制作中；第一章试阅已可下载。",
+        "One of the first free booklets: make a birthday invitation card. In production; chapter-one preview already available.")},
+{id:"az802-v1",status:"soon",cats:["exam"],glyph:"一",color:"#14532d",pages:"EP1–12",format:"EPUB / PDF",
+ title:L("AZ-802 精讀電子書・第一冊 主線篇","AZ-802 精读电子书・第一册 主线篇","AZ-802 Study Ebook Vol.1 — Core"),
+ desc:L("EP1–EP12 主線內容編輯成書：圖解、對照表、原創題解、錯題診所。非官方出版，即將推出，未定價。",
+        "EP1–EP12 主线内容编辑成书：图解、对照表、原创题解、错题诊所。非官方出版，即将推出，未定价。",
+        "EP1–EP12 core content edited as a book: diagrams, tables, original worked questions, mistake clinic. Unofficial; coming soon, not yet priced.")},
+{id:"az802-v2",status:"soon",cats:["exam"],glyph:"二",color:"#166534",pages:"EP13–41",format:"EPUB / PDF",
+ title:L("AZ-802 精讀電子書・第二冊 深入篇","AZ-802 精读电子书・第二册 深入篇","AZ-802 Study Ebook Vol.2 — Deep Dive"),
+ desc:L("EP13–EP41 深入專題，跟精讀班製作進度補齊。非官方出版，即將推出。",
+        "EP13–EP41 深入专题，跟精读班制作进度补齐。非官方出版，即将推出。",
+        "EP13–EP41 deep-dive topics, completed alongside the study series. Unofficial; coming soon.")},
+{id:"az802-v3",status:"soon",cats:["exam"],glyph:"三",color:"#15803d",pages:"EP42–61",format:"EPUB / PDF",
+ title:L("AZ-802 精讀電子書・第三冊 模擬考試篇","AZ-802 精读电子书・第三册 模拟考试篇","AZ-802 Study Ebook Vol.3 — Mock Exams"),
+ desc:L("EP42–EP61 原創模擬題，中英對照逐選項解釋。嚴禁 exam dumps，即將推出。",
+        "EP42–EP61 原创模拟题，中英对照逐选项解释。严禁 exam dumps，即将推出。",
+        "EP42–EP61 original mock questions with bilingual option-by-option explanations. No exam dumps; coming soon.")},
+{id:"canva-book",status:"soon",cats:["tech","creative"],glyph:"設",color:"#6d28d9",pages:"—",format:"EPUB / PDF",
+ title:L("Canva 一步步（教學書）","Canva 一步步（教学书）","Canva Step by Step (Guide Book)"),
+ desc:L("完整教學書：作品實作、練習、大字步驟卡。非官方出版，即將推出，未定價。",
+        "完整教学书：作品实作、练习、大字步骤卡。非官方出版，即将推出，未定价。",
+        "Full guide book: hands-on projects, exercises and large-print step cards. Unofficial; coming soon, not yet priced.")},
+{id:"aiagent-basic",status:"soon",cats:["tech","creative"],glyph:"智",color:"#0e7490",pages:"—",format:"EPUB / PDF",
+ title:L("AI Agent 實戰・基本篇","AI Agent 实战・基本篇","AI Agent in Practice — Basics"),
+ desc:L("俾香港同內地讀者嘅 AI Agent 入門：工具比較、兩地支援狀態、一步步實戰。即將推出。",
+        "给香港和内地读者的 AI Agent 入门：工具比较、两地支援状态、一步步实战。即将推出。",
+        "AI agents for Hong Kong and mainland readers: tool comparisons, regional availability, step-by-step practice. Coming soon.")},
+{id:"aiagent-adv",status:"soon",cats:["tech","creative"],glyph:"能",color:"#155e75",pages:"—",format:"EPUB / PDF",
+ title:L("AI Agent 實戰・進階篇","AI Agent 实战・进阶篇","AI Agent in Practice — Advanced"),
+ desc:L("進階工作流、項目實戰同安全治理，基本篇之後推出。即將推出，未定價。",
+        "进阶工作流、项目实战和安全治理，基本篇之后推出。即将推出，未定价。",
+        "Advanced workflows, projects and safety governance, following the Basics volume. Coming soon, not yet priced.")},
+{id:"novel-prep",status:"prep",cats:["novel"],glyph:"說",color:"#92400e",pages:"—",format:"—",
+ title:L("小說線・書目籌備中","小说线・书目筹备中","Fiction Line — Catalogue in Preparation"),
+ desc:L("原創同公版經典改寫籌備中，未有書名之前唔虛構陳列。",
+        "原创和公版经典改写筹备中，未有书名之前不虚构陈列。",
+        "Original fiction and public-domain retellings in preparation; no invented titles before they exist.")},
+{id:"children-prep",status:"prep",cats:["children"],glyph:"童",color:"#db2777",pages:"—",format:"—",
+ title:L("兒童線・書目籌備中","儿童线・书目筹备中","Children's Line — Catalogue in Preparation"),
+ desc:L("按年齡分層繪本同故事籌備中，大字、溫暖、零負面情緒。",
+        "按年龄分层绘本和故事筹备中，大字、温暖、零负面情绪。",
+        "Age-banded picture books and stories in preparation: large print, warm, zero negative emotions.")},
+{id:"christian-prep",status:"prep",cats:["christian"],glyph:"信",color:"#854d0e",pages:"—",format:"—",
+ title:L("基督教線・書目籌備中","基督教线・书目筹备中","Christian Line — Catalogue in Preparation"),
+ desc:L("基督教書籍籌備中：經文忠實、改編唔冒充原話。",
+        "基督教书籍筹备中：经文忠实、改编不冒充原话。",
+        "Christian books in preparation: faithful to Scripture, adaptations never passed off as original words.")}
+];
+FREECATS.forEach(c=>{
+  BOOKS.push({id:"facade-"+c.id,status:"prep",cats:["tech",c.id],glyph:"免",color:c.color,pages:"15–25",format:"PDF",facade:c.id,
+   title:L("免費工具書・"+STR.zh[c.nameKey]+"類門面書（籌備中）","免费工具书・"+STR.cn[c.nameKey]+"类门面书（筹备中）","Free How-To — "+STR.en[c.nameKey]+" Showcase (In Preparation)"),
+   desc:L(STR.zh[c.descKey]+"。呢類門面書籌備中，完成即免費下載，唔使登入。",
+          STR.cn[c.descKey]+"。这类门面书筹备中，完成即免费下载，不用登录。",
+          STR.en[c.descKey]+". This category's showcase booklet is in preparation; free download with no sign-in when ready.")});
+});
+let lang=localStorage.getItem("sr-lang")||"zh";
+let mode=localStorage.getItem("sr-mode")||"general";
+let tab="home", filter="all", query="";
+const $=s=>document.querySelector(s);
+function t(k){return STR[lang][k]||STR.zh[k]||k}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function catName(id){
+  const f=FREECATS.find(c=>c.id===id); if(f)return t(f.nameKey);
+  const s=SHELVES.find(c=>c.id===id); if(s)return t(s.nameKey);
+  return id;
+}
+function statusName(s){return t({free:"stFree",preview:"stPreview",soon:"stSoon",prep:"stPrep"}[s])}
+function bookCard(b){
+  const dl=b.file?`<a class="btn ${b.status==="free"?"amber":""}" href="${b.file}" download>${b.status==="free"?t("download"):t("previewDl")}</a>`:"";
+  return `<article class="book">
+    <div class="cover" style="background:linear-gradient(150deg,${b.color},${b.color}cc)" aria-hidden="true">
+      <span class="cs">SMARTREAD</span><span class="glyph">${esc(b.glyph)}</span>
+      <span class="ct">${esc(b.title[lang])}</span></div>
+    <div class="book-body">
+      <span class="badge ${b.status}">${statusName(b.status)}</span>
+      <h3>${esc(b.title[lang])}</h3><p>${esc(b.desc[lang])}</p>
+      <div class="meta">${t("metaCats")}：${b.cats.map(catName).join("、")}｜${t("metaPages")}：${esc(b.pages)}｜${t("metaFormat")}：${esc(b.format)}</div>
+      <div class="book-actions">${dl}<button class="btn ghost" type="button" data-detail="${b.id}">${t("details")}</button></div>
+    </div></article>`;
+}
+function facadeSlot(c){
+  const ready=BOOKS.find(b=>b.status==="free"&&b.cats.includes(c.id));
+  const preview=BOOKS.find(b=>b.status==="preview"&&b.cats.includes(c.id));
+  const state=ready?t("facadeReady")+"："+ready.title[lang]:(preview?t("stPreview")+"："+preview.title[lang]:t("facadePrep"));
+  return `<button class="cat-card" type="button" data-cat="${c.id}" aria-label="${esc(t(c.nameKey))} — ${esc(t("browseCat"))}">
+    <span class="ic" aria-hidden="true" style="color:${c.color}">${c.icon}</span>
+    <b>${t(c.nameKey)}</b><span>${t(c.descKey)}</span><br><span><strong>${esc(state)}</strong></span></button>`;
+}
+function renderHome(){
+  const featured=BOOKS.filter(b=>b.status==="preview");
+  $("#page-home").innerHTML=`
+  <div class="hero"><p class="eyebrow">${t("eyebrow")}</p>
+    <h1 id="homeH">${t("heroTitle")}</h1><p class="slogan">${t("slogan")}</p>
+    <p>${t("heroText")}</p>
+    <div class="btn-row"><button class="btn amber" type="button" data-goto="free">${t("heroFree")}</button>
+    <button class="btn ghost" type="button" data-goto="library">${t("heroLibrary")}</button></div></div>
+  <section class="free-zone" aria-labelledby="fzH">
+    <p class="eyebrow">FREE ZONE</p><h2 id="fzH">${t("freeZoneTitle")}</h2>
+    <p>${t("freeZoneSub")}</p><p><strong>${t("freeMonthly")}</strong></p>
+    <div class="cat-grid">${FREECATS.map(facadeSlot).join("")}</div>
+    <div class="grid">${bookCard(BOOKS[0])}</div>
+    <p style="margin-top:1rem"><button class="btn amber" type="button" data-goto="free">${t("viewAllFree")}</button></p>
+  </section>
+  <h2 class="sec">${t("featuredTitle")}</h2><p class="sec-sub">${t("featuredSub")}</p>
+  <div class="grid">${featured.map(bookCard).join("")}</div>
+  <h2 class="sec">${t("linesTitle")}</h2><p class="sec-sub">${t("linesSub")}</p>
+  <div class="trust">
+    <article><h3>${t("lineExamT")}</h3><p>${t("lineExamS")}</p></article>
+    <article><h3>${t("lineNovelT")}</h3><p>${t("lineNovelS")}</p></article>
+    <article><h3>${t("lineChildT")}</h3><p>${t("lineChildS")}</p></article>
+    <article><h3>${t("lineChrT")}</h3><p>${t("lineChrS")}</p></article>
+  </div>
+  <h2 class="sec">${t("trustTitle")}</h2><p class="sec-sub">${t("trustSub")}</p>
+  <div class="trust">
+    <article><h3>${t("trust1t")}</h3><p>${t("trust1p")}</p></article>
+    <article><h3>${t("trust2t")}</h3><p>${t("trust2p")}</p></article>
+    <article><h3>${t("trust3t")}</h3><p>${t("trust3p")}</p></article>
+    <article><h3>${t("trust4t")}</h3><p>${t("trust4p")}</p></article>
+  </div>`;
+}
+function chip(id,label,cls){return `<button class="chip ${cls||""}" type="button" data-filter="${id}" aria-pressed="${filter===id}">${label}</button>`}
+function renderLibrary(){
+  const q=query.trim().toLowerCase();
+  const list=BOOKS.filter(b=>{
+    const okF=filter==="all"||b.status===filter||b.cats.includes(filter);
+    if(!okF)return false;
+    if(!q)return true;
+    const hay=[b.title.zh,b.title.cn,b.title.en,b.desc.zh,b.desc.cn,b.desc.en,
+      ...b.cats.flatMap(c=>[STR.zh[FREECATS.find(f=>f.id===c)?.nameKey]||STR.zh[SHELVES.find(s=>s.id===c)?.nameKey]||"",
+                            STR.cn[FREECATS.find(f=>f.id===c)?.nameKey]||STR.cn[SHELVES.find(s=>s.id===c)?.nameKey]||"",
+                            STR.en[FREECATS.find(f=>f.id===c)?.nameKey]||STR.en[SHELVES.find(s=>s.id===c)?.nameKey]||""]),
+      statusName(b.status)].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  $("#page-library").innerHTML=`
+  <h1 class="sec" id="libH" style="margin-top:.4rem">${t("libTitle")}</h1><p class="sec-sub">${t("libSub")}</p>
+  <div class="search-row"><input id="searchBox" type="search" value="${esc(query)}" placeholder="${t("searchPh")}" aria-label="${t("searchLabel")}"></div>
+  <div class="filter-group"><span>${t("grpStatus")}</span><div class="chips" role="group" aria-label="${t("grpStatus")}">
+    ${chip("all",t("fAll"))}${chip("free",t("fFree"))}${chip("preview",t("fPreview"))}${chip("soon",t("fSoon"))}</div></div>
+  <div class="filter-group"><span>${t("grpShelf")}</span><div class="chips" role="group" aria-label="${t("grpShelf")}">
+    ${SHELVES.map(s=>chip(s.id,t(s.nameKey))).join("")}</div></div>
+  <div class="filter-group"><span>${t("grpFree")}</span><div class="chips" role="group" aria-label="${t("grpFree")}">
+    ${FREECATS.map(c=>chip(c.id,t(c.nameKey),"free-chip")).join("")}</div></div>
+  <p class="sec-sub" aria-live="polite">${t("resultCount").replace("{n}",list.length)}</p>
+  ${list.length?`<div class="grid">${list.map(bookCard).join("")}</div>`:`<div class="empty">${t("noResult")}</div>`}`;
+  const box=$("#searchBox");
+  box.addEventListener("input",()=>{query=box.value;const pos=box.selectionStart;renderLibrary();const nb=$("#searchBox");nb.focus();nb.setSelectionRange(pos,pos);});
+}
+function renderFree(){
+  const freeBooks=BOOKS.filter(b=>["whatsapp","zoom","wechat","canva-free"].includes(b.id));
+  $("#page-free").innerHTML=`
+  <h1 class="sec" id="freeH" style="margin-top:.4rem">${t("freeTitle")}</h1><p class="sec-sub">${t("freeSub")}</p>
+  <div class="free-zone" style="margin-top:.6rem"><h2>${t("freeZoneTitle")}</h2>
+    <p>${t("freeZoneSub")}</p><p><strong>${t("freeMonthly")}</strong></p>
+    <div class="cat-grid">${FREECATS.map(facadeSlot).join("")}</div></div>
+  <div class="big-note"><strong>${t("freeHowT")}</strong><br>${t("freeHow")}</div>
+  <h2 class="sec">${t("freeFirstT")}</h2><p class="sec-sub">${t("freeFirst")}</p>
+  <div class="grid">${freeBooks.map(bookCard).join("")}</div>
+  <div class="big-note"><strong>${t("freeSafeT")}</strong><br>${t("freeSafe")}</div>`;
+}
+function renderLines(){
+  const lines=[["lineExamT","lineExamP","lineExamS"],["lineNovelT","lineNovelP","lineNovelS"],
+               ["lineChildT","lineChildP","lineChildS"],["lineChrT","lineChrP","lineChrS"]];
+  $("#page-lines").innerHTML=`
+  <h1 class="sec" id="linesH" style="margin-top:.4rem">${t("linesPageTitle")}</h1><p class="sec-sub">${t("linesPageSub")}</p>
+  <div class="trust">${lines.map(l=>`<article class="line-card"><h3>${t(l[0])}</h3><p>${t(l[1])}</p>
+    <p style="margin-top:.6rem"><span class="badge">${t(l[2])}</span></p></article>`).join("")}</div>`;
+}
+function renderLinks(){
+  const links=[["link1t","link1p","https://matthewksc1219.github.io/lok-ling-digital-academy/"],
+               ["link2t","link2p","https://ai-virtual-tv-network-hk.pages.dev/"],
+               ["link3t","link3p","https://www.youtube.com/@LearnAIUseTechHK"]];
+  $("#page-links").innerHTML=`
+  <h1 class="sec" id="linksH" style="margin-top:.4rem">${t("linksTitle")}</h1><p class="sec-sub">${t("linksSub")}</p>
+  <div class="trust">${links.map(l=>`<article class="link-card"><span class="badge free">${t("ownProject")}</span>
+    <h3>${t(l[0])}</h3><p>${t(l[1])}</p>
+    <p style="margin-top:.8rem"><a class="btn" href="${l[2]}" target="_blank" rel="noopener">${t("visit")} ↗</a></p></article>`).join("")}</div>`;
+}
+function renderAll(){
+  document.documentElement.lang={zh:"zh-Hant-HK",cn:"zh-Hans",en:"en"}[lang];
+  document.title=t("brand")+" SmartRead Publishing";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  $("#langSel").value=lang;
+  const mb=$("#modeBtn");
+  mb.textContent=mode==="advanced"?t("modeAdvanced"):t("modeGeneral");
+  mb.setAttribute("aria-pressed",mode==="advanced");
+  mb.setAttribute("aria-label",mode==="advanced"?t("modeToGeneral"):t("modeToAdvanced"));
+  document.body.classList.toggle("advanced",mode==="advanced");
+  renderHome();renderLibrary();renderFree();renderLines();renderLinks();
+  $("#siteFooter").textContent=t("footer");
+  showTab(tab,false);
+}
+function showTab(name,focus=true){
+  tab=name;
+  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id==="page-"+name));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===name));
+  if(focus){window.scrollTo({top:0});$("#main").focus({preventScroll:true});}
+}
+function openDetail(id){
+  const b=BOOKS.find(x=>x.id===id); if(!b)return;
+  const dl=b.file?`<a class="btn ${b.status==="free"?"amber":""}" href="${b.file}" download>${b.status==="free"?t("download"):t("previewDl")}</a>`:"";
+  $("#dlgIn").innerHTML=`<span class="badge ${b.status}">${statusName(b.status)}</span>
+    <h3 id="dlgTitle">${esc(b.title[lang])}</h3><p>${esc(b.desc[lang])}</p>
+    <p class="meta" style="display:block">${t("metaCats")}：${b.cats.map(catName).join("、")}<br>
+    ${t("metaPages")}：${esc(b.pages)}｜${t("metaFormat")}：${esc(b.format)}｜${t("metaStatus")}：${statusName(b.status)}</p>
+    <div class="btn-row" style="margin-top:1rem">${dl}
+    <button class="btn ghost" type="button" id="dlgClose">${t("close")}</button></div>`;
+  const dlg=$("#bookDlg"); if(!dlg.open)dlg.showModal();
+  $("#dlgClose").addEventListener("click",()=>dlg.close());
+}
+document.addEventListener("click",e=>{
+  const tabBtn=e.target.closest("nav.tabs button"); if(tabBtn){showTab(tabBtn.dataset.tab);return;}
+  const go=e.target.closest("[data-goto]"); if(go){showTab(go.dataset.goto);return;}
+  const cat=e.target.closest("[data-cat]"); if(cat){filter=cat.dataset.cat;renderLibrary();showTab("library");return;}
+  const f=e.target.closest("[data-filter]"); if(f){filter=f.dataset.filter;renderLibrary();return;}
+  const d=e.target.closest("[data-detail]"); if(d){openDetail(d.dataset.detail);return;}
+});
+$("#logoHome").addEventListener("click",e=>{e.preventDefault();showTab("home");});
+$("#langSel").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("sr-lang",lang);renderAll();});
+$("#modeBtn").addEventListener("click",()=>{mode=mode==="advanced"?"general":"advanced";localStorage.setItem("sr-mode",mode);renderAll();});
+$("#bookDlg").addEventListener("click",e=>{if(e.target.id==="bookDlg")e.target.close();});
+renderAll();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+</script>
+</body>
+</html>
