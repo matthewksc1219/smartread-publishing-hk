@@ -1,4 +1,4 @@
-const CACHE = "smartread-v3.4.0";
+const CACHE = "smartread-v3.5.0";
 const ASSETS = [
   "./",
   "index.html",
@@ -25,7 +25,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || (url.pathname.endsWith(".pdf")||url.pathname.endsWith(".epub"))) return; // never cache large book files (PDF/EPUB)
+  if (e.request.method !== "GET") return;
   e.respondWith(
     fetch(e.request).then(res => {
       if (res.ok && url.origin === location.origin) {
