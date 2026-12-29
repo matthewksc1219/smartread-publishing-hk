@@ -390,7 +390,20 @@ nav.tabs button{font-size:.78rem}
 .zone-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
 .reader-hero{background:linear-gradient(135deg,#FFF3D6,#FFFDF7);border:1px solid var(--line);border-radius:22px;padding:1.1rem}
 html.dark .reader-hero{background:linear-gradient(135deg,#2A3F34,#1B2F27)}
-.reader-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
+/* v3.3.1 responsive fix: reader cards are vertical book cards, never squeezed horizontal */
+.reader-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.reader-grid .book{flex-direction:column;gap:.65rem;min-width:0}
+.reader-grid .book .cover{flex:none;width:100%}
+.reader-grid .book-body h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;word-break:normal}
+.reader-grid .book-body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none;overflow-wrap:break-word;word-break:normal}
+.reader-grid .badge{white-space:normal}
+@media(min-width:640px){.reader-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.reader-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1280px){.reader-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.book-body h3,.book-body p{overflow-wrap:break-word;word-break:normal}
+main{padding-bottom:7rem}
+.grid .book-body p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:1024px) and (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .reader-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.9rem}
 .reader-card h3{margin:.4rem 0;color:var(--heading)}
 .reader-tools{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}
@@ -412,7 +425,7 @@ html.dark .reader-hero{background:linear-gradient(135deg,#2A3F34,#1B2F27)}
 .comic-wrap{transform-origin:top center}
 .shelf-note{color:var(--muted)}
 .toc{margin:.8rem 0;padding:.8rem;border:1px solid var(--line);border-radius:14px}
-@media(max-width:480px){nav.tabs button{font-size:.72rem}.reader-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){nav.tabs button{font-size:.72rem}.reader-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}}
 </style>
 </head>
 <body>
@@ -569,7 +582,7 @@ html.dark .reader-hero{background:linear-gradient(135deg,#2A3F34,#1B2F27)}
 </div>
 </details>
 </section>
-<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.3.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費下載唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
+<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.3.1・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費下載唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
 <div class="fab" role="group" aria-label="Quick actions">
   <button type="button" class="fab-top" id="fabTop">↑ <span data-i18n="fabTop">返頂</span></button>
   <button type="button" id="fabSearch">⌕ <span data-i18n="fabSearch">搜尋</span></button>
@@ -623,7 +636,7 @@ link1t:"老友記數碼學堂",link1p:"長者免費數碼課程，14 個軟件�
 link2t:"AI 電視網絡 HK",link2p:"新聞台同科技台網站，節目重溫、溫習筆記 PDF 下載，智閱專區入口喺資訊科技區。",
 link3t:"學 AI・用科技 HK（YouTube）",link3p:"科技台頻道：公開考試溫習精讀班、平台一步步教學，同智閱考試書互相配合。",
 visit:"前往網站",ownProject:"自家項目",
-footer:"智閱出版 SmartRead Publishing v3.3.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費下載唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
+footer:"智閱出版 SmartRead Publishing v3.3.1・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費下載唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
 metaPages:"頁數",metaFormat:"格式",metaStatus:"狀態",metaCats:"分類",
 facadePrep:"門面書籌備中",facadeReady:"門面書已上架",browseCat:"睇呢類書",themeDark:"深色",themeLight:"淺色",themeToDark:"切換深色模式",themeToLight:"切換淺色模式",weekly:"本週主打",mascotCaption:"智頁 Pagewise 陪你慢慢讀",mascotRecommend:"智頁推介",mascotRecommendSub:"六類門面書全部免費下載",shelfTitle:"免費書架",shelfHint:"橫向滑動睇更多 →",searchBtn:"搜尋",mascotAlt:"智閱出版吉祥物智頁 Pagewise",logoAlt:"智頁 Pagewise 標誌",freeSix:"六類門面",classicTitle:"免費經典專區",classicSub:"公用領域經典，改寫籌備中：全本完成先公開，唔逐章、唔上樣章，每週公開一本；完成後全書免費下載、唔收款，試閱即全書免費。首批經典（同免費工具書分開計），書尾會宣傳智閱收費書（考試精讀同專業教學書）同故事台。",classicPrepBadge:"籌備中・完成後免費下載",classicEyebrow:"Free Classics",fabTop:"返頂",fabSearch:"搜尋書庫",fabBig:"大字",share:"複製分享連結",copied:"已複製連結",moreFilters:"更多分類篩選",lineBooks:"呢條線嘅書",modeGeneralFull:"一般模式",staticIndex:"書目索引（文字版・共 35 項）",staticIndexIntro:"智閱出版完整書目文字索引：10 本免費工具書、6 本兒童免費繪本、2 項免費試閱、6 項即將推出・收費書（考試精讀同專業教學書，未定價、未收款）、11 項籌備中（完成後免費，含免費經典 8 本）。除考試精讀同專業教學書收費外，其餘免費；冇廣告，下載唔使登入。",staticGroupFree:"免費下載（16 本）",staticGroupPreview:"免費試閱（2 項）",staticGroupSoon:"即將推出・收費書（6 項，未定價、未收款）",staticGroupPrep:"籌備中・完成後免費（11 項，含免費經典 8 本）"},
 cn:{skip:"跳到主要内容",brand:"智阅出版",langLabel:"语言",tabHome:"首页",tabLibrary:"书库",tabFree:"免费小书",tabLines:"四条线",tabLinks:"互连",tabReader:"阅读",
@@ -670,7 +683,7 @@ link1t:"老友记数码学堂",link1p:"长者免费数码课程，14 个软件�
 link2t:"AI 电视网络 HK",link2p:"新闻台和科技台网站，节目重温、温习笔记 PDF 下载，智阅专区入口在资讯科技区。",
 link3t:"学 AI・用科技 HK（YouTube）",link3p:"科技台频道：公开考试温习精读班、平台一步步教学，和智阅考试书互相配合。",
 visit:"前往网站",ownProject:"自家项目",
-footer:"智阅出版 SmartRead Publishing v3.3.0・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费下载不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
+footer:"智阅出版 SmartRead Publishing v3.3.1・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费下载不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
 metaPages:"页数",metaFormat:"格式",metaStatus:"状态",metaCats:"分类",
 facadePrep:"门面书筹备中",facadeReady:"门面书已上架",browseCat:"看这类书",themeDark:"深色",themeLight:"浅色",themeToDark:"切换深色模式",themeToLight:"切换浅色模式",weekly:"本周主打",mascotCaption:"智页 Pagewise 陪你慢慢读",mascotRecommend:"智页推介",mascotRecommendSub:"六类门面书全部免费下载",shelfTitle:"免费书架",shelfHint:"横向滑动看更多 →",searchBtn:"搜寻",mascotAlt:"智阅出版吉祥物智页 Pagewise",logoAlt:"智页 Pagewise 标志",freeSix:"六类门面",classicTitle:"免费经典专区",classicSub:"公用领域经典，改写筹备中：全本完成才公开，不逐章、不上样章，每周公开一本；完成后全书免费下载、不收款，试阅即全书免费。首批经典（与免费工具书分开计），书尾会宣传智阅收费书（考试精读和专业教学书）和故事台。",classicPrepBadge:"筹备中・完成后免费下载",classicEyebrow:"Free Classics",fabTop:"回顶",fabSearch:"搜寻书库",fabBig:"大字",share:"复制分享连结",copied:"已复制连结",moreFilters:"更多分类筛选",lineBooks:"这条线的书",modeGeneralFull:"一般模式",staticIndex:"书目索引（文字版・共 35 项）",staticIndexIntro:"智阅出版完整书目文字索引：10 本免费工具书、6 本儿童免费绘本、2 项免费试阅、6 项即将推出・收费书（考试精读和专业教学书，未定价、未收款）、11 项筹备中（完成后免费，含免费经典 8 本）。除考试精读和专业教学书收费外，其余免费；没有广告，下载不用登录。",staticGroupFree:"免费下载（16 本）",staticGroupPreview:"免费试阅（2 项）",staticGroupSoon:"即将推出・收费书（6 项，未定价、未收款）",staticGroupPrep:"筹备中・完成后免费（11 项，含免费经典 8 本）"},
 en:{skip:"Skip to main content",brand:"SmartRead",langLabel:"Language",tabHome:"Home",tabLibrary:"Library",tabFree:"Free Books",tabLines:"Four Lines",tabLinks:"Links",tabReader:"Read",
@@ -717,7 +730,7 @@ link1t:"Senior Digital Academy",link1p:"Free digital courses for seniors: 14 app
 link2t:"AI TV Network HK",link2p:"News and tech channel website: programme catch-up, study-note PDFs, and the SmartRead section under Info Tech.",
 link3t:"Learn AI・Use Tech HK (YouTube)",link3p:"Tech channel: exam study series and step-by-step platform tutorials that pair with SmartRead exam books.",
 visit:"Visit site",ownProject:"Our project",
-footer:"SmartRead Publishing v3.3.0 — one book, one world. No ads, no tracking; free downloads need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
+footer:"SmartRead Publishing v3.3.1 — one book, one world. No ads, no tracking; free downloads need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
 metaPages:"Pages",metaFormat:"Format",metaStatus:"Status",metaCats:"Categories",
 facadePrep:"Showcase book in preparation",facadeReady:"Showcase book available",browseCat:"Browse this category",themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark mode",themeToLight:"Switch to light mode",weekly:"Book of the week",mascotCaption:"Pagewise reads slowly with you",mascotRecommend:"Pagewise picks",mascotRecommendSub:"All six showcase books are free",shelfTitle:"Free bookshelf",shelfHint:"Scroll sideways for more →",searchBtn:"Search",mascotAlt:"SmartRead mascot Pagewise",logoAlt:"Pagewise logo",freeSix:"Six Categories",classicTitle:"Free Classics Zone",classicSub:"Public-domain classics being retold: each book is published only when the full book is complete — one new book each week, no chapter-by-chapter release, no sample chapters. Once complete, the whole book is free to download with no payment; the preview is the full book. First batch counted separately from the free how-to booklets; each book ends with a note about SmartRead paid books (exam study and professional how-to) and the story channel.",classicPrepBadge:"In preparation — free download when complete",classicEyebrow:"Free Classics",fabTop:"Top",fabSearch:"Search",fabBig:"Large text",share:"Copy share link",copied:"Link copied",moreFilters:"More filters",lineBooks:"Books in this line",modeGeneralFull:"Simple mode",staticIndex:"Catalogue index (text version — 35 items)",staticIndexIntro:"SmartRead Publishing full catalogue in text form: 10 free how-to booklets, 6 free children’s picture books, 2 free previews, 6 coming-soon paid books (exam study and professional how-to; not priced or sold yet) and 11 in preparation (free when complete, including 8 Free Classics). Only exam study and professional how-to books are paid; everything else is free. No ads, no sign-in to download.",staticGroupFree:"Free downloads (16 books)",staticGroupPreview:"Free previews (2 items)",staticGroupSoon:"Coming soon — paid books (6 items, not priced or sold yet)",staticGroupPrep:"In preparation — free when complete (11 items, incl. 8 Free Classics)"}};
 const FREECATS=[
