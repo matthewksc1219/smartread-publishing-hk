@@ -212,7 +212,7 @@ body.advanced{--lift:-7px;--tilt:-8deg;--float-y:-7px;--float-dur:4.6s;--shine-d
   background:linear-gradient(105deg,transparent 42%,rgba(251,191,36,.28) 50%,transparent 58%);
   transform:translateX(-130%);animation:featureShine var(--shine-dur) ease-in-out infinite}
 @keyframes featureShine{0%,55%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
-.book.reveal{opacity:0;transform:translateY(var(--reveal-y))}
+.book.reveal{opacity:1;transform:none}
 .book.reveal.in{opacity:1;transform:none;transition:opacity .55s ease var(--d,0ms),transform .55s cubic-bezier(.22,.8,.32,1) var(--d,0ms)}
 @media (prefers-reduced-motion:reduce){.book.reveal{opacity:1!important;transform:none!important}}
 .btn,.chip,nav.tabs button,.cat-card{transition:transform .16s ease,background-color .16s ease,border-color .16s ease}
@@ -390,7 +390,7 @@ nav.tabs button{font-size:.78rem}
 .zone-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
 .reader-hero{background:linear-gradient(135deg,#FFF3D6,#FFFDF7);border:1px solid var(--line);border-radius:22px;padding:1.1rem}
 html.dark .reader-hero{background:linear-gradient(135deg,#2A3F34,#1B2F27)}
-/* v3.5.0 responsive fix: reader cards are vertical book cards, never squeezed horizontal */
+/* v3.6.0 responsive fix: reader cards are vertical book cards, never squeezed horizontal */
 .reader-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
 .reader-grid .book{flex-direction:column;gap:.65rem;min-width:0}
 .reader-grid .book .cover{flex:none;width:100%}
@@ -403,7 +403,7 @@ html.dark .reader-hero{background:linear-gradient(135deg,#2A3F34,#1B2F27)}
 .book-body h3,.book-body p{overflow-wrap:break-word;word-break:normal}
 main{padding-bottom:7rem}
 .grid .book-body p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-@media(min-width:1024px) and (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1280px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .reader-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.9rem}
 .reader-card h3{margin:.4rem 0;color:var(--heading)}
 .reader-tools{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}
@@ -426,7 +426,7 @@ main{padding-bottom:7rem}
 .shelf-note{color:var(--muted)}
 .toc{margin:.8rem 0;padding:.8rem;border:1px solid var(--line);border-radius:14px}
 @media(max-width:480px){nav.tabs button{font-size:.72rem}.reader-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}}
-/* v3.5.0 professional paginated reader (original design) */
+/* v3.6.0 professional paginated reader (original design) */
 .pro-reader{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:#E9E2D2;color:#1D2B26}
 .pro-reader[data-bg="sepia"]{background:#E4D5B8}
 .pro-reader[data-bg="dark"]{background:#0E1A15;color:#F3EAD8}
@@ -468,7 +468,7 @@ main{padding-bottom:7rem}
 @media(max-width:640px){.pr-page{padding:1.2rem 1.1rem}.pr-top .pr-title{order:5;flex-basis:100%}}
 
 
-/* v3.5.0 taxonomy facets */
+/* v3.6.0 taxonomy facets */
 .preview-banner{border:2px dashed var(--amber,#d97706);border-radius:14px;padding:.7rem .9rem;margin:.6rem 0;background:rgba(217,119,6,.08);font-weight:700}
 .facet-panel{border:1px solid var(--line,#e5d9c5);border-radius:16px;padding:.6rem .8rem;margin:.6rem 0;background:var(--card,#fffdf7)}
 .facet-panel summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
@@ -482,6 +482,15 @@ main{padding-bottom:7rem}
 .taxo-tags span{font-size:.74rem;border:1px solid var(--line,#e5d9c5);border-radius:999px;padding:.12rem .5rem;color:var(--muted)}
 .shelf-block{margin-top:1.4rem}
 @media(max-width:600px){.facet-group{flex-direction:column;gap:.2rem}.facet-group>span{padding-top:0}}
+
+/* v3.6.0 filter toolbar + image-page reader */
+.filterbar{position:sticky;top:var(--header-h);z-index:25;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:.6rem .7rem;margin:.6rem 0;box-shadow:0 6px 18px rgba(18,60,51,.08)}
+.filterbar .search-row{position:static;padding:0}
+.filter-toggle{display:none;width:100%;min-height:52px;font-size:1.05rem}
+.facet-panel{border:0;padding:.3rem 0;margin:0;background:transparent}
+@media(max-width:767px){.filter-toggle{display:block}.filterbar .facet-wrap{display:none}.filterbar.open .facet-wrap{display:block}}
+.pr-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px}
+.pr-page.imgpage{padding:.4rem}
 </style>
 </head>
 <body>
@@ -638,7 +647,7 @@ main{padding-bottom:7rem}
 </div>
 </details>
 </section>
-<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.5.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
+<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.6.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
 <div class="fab" role="group" aria-label="Quick actions">
   <button type="button" class="fab-top" id="fabTop">↑ <span data-i18n="fabTop">返頂</span></button>
   <button type="button" id="fabSearch">⌕ <span data-i18n="fabSearch">搜尋</span></button>
@@ -692,7 +701,7 @@ link1t:"老友記數碼學堂",link1p:"長者免費數碼課程，14 個軟件�
 link2t:"AI 電視網絡 HK",link2p:"新聞台同科技台網站，節目重溫、溫習筆記，智閱專區入口喺資訊科技區。",
 link3t:"學 AI・用科技 HK（YouTube）",link3p:"科技台頻道：公開考試溫習精讀班、平台一步步教學，同智閱考試書互相配合。",
 visit:"前往網站",ownProject:"自家項目",
-footer:"智閱出版 SmartRead Publishing v3.5.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
+footer:"智閱出版 SmartRead Publishing v3.6.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
 metaPages:"頁數",metaFormat:"格式",metaStatus:"狀態",metaCats:"分類",
 facadePrep:"門面書籌備中",facadeReady:"門面書已上架",browseCat:"睇呢類書",themeDark:"深色",themeLight:"淺色",themeToDark:"切換深色模式",themeToLight:"切換淺色模式",weekly:"本週主打",mascotCaption:"智頁 Pagewise 陪你慢慢讀",mascotRecommend:"智頁推介",mascotRecommendSub:"六類門面書全部免費線上閱讀",shelfTitle:"免費書架",shelfHint:"橫向滑動睇更多 →",searchBtn:"搜尋",mascotAlt:"智閱出版吉祥物智頁 Pagewise",logoAlt:"智頁 Pagewise 標誌",freeSix:"六類門面",classicTitle:"免費經典專區",classicSub:"公用領域經典，改寫籌備中：全本完成先公開，唔逐章、唔上樣章，每週公開一本；完成後全書免費線上閱讀、唔收款，試閱即全書免費。首批經典（同免費工具書分開計），書尾會宣傳智閱收費書（考試精讀同專業教學書）同故事台。",classicPrepBadge:"籌備中・完成後免費線上閱讀",classicEyebrow:"Free Classics",fabTop:"返頂",fabSearch:"搜尋書庫",fabBig:"大字",share:"複製分享連結",copied:"已複製連結",moreFilters:"更多分類篩選",lineBooks:"呢條線嘅書",modeGeneralFull:"一般模式",staticIndex:"書目索引（文字版・共 35 項）",staticIndexIntro:"智閱出版完整書目文字索引：10 本免費工具書、6 本兒童免費繪本、2 項免費試閱、6 項即將推出・收費書（考試精讀同專業教學書，未定價、未收款）、11 項籌備中（完成後免費，含免費經典 8 本）。除考試精讀同專業教學書收費外，其餘免費；冇廣告，線上閱讀唔使登入。",staticGroupFree:"免費線上閱讀（16 本）",staticGroupPreview:"免費試閱（2 項）",staticGroupSoon:"即將推出・收費書（6 項，未定價、未收款）",staticGroupPrep:"籌備中・完成後免費（11 項，含免費經典 8 本）"},
 cn:{skip:"跳到主要内容",brand:"智阅出版",langLabel:"语言",tabHome:"首页",tabLibrary:"书库",tabFree:"免费小书",tabLines:"四条线",tabLinks:"互连",tabReader:"阅读",
@@ -739,7 +748,7 @@ link1t:"老友记数码学堂",link1p:"长者免费数码课程，14 个软件�
 link2t:"AI 电视网络 HK",link2p:"新闻台和科技台网站，节目重温、温习笔记，智阅专区入口在资讯科技区。",
 link3t:"学 AI・用科技 HK（YouTube）",link3p:"科技台频道：公开考试温习精读班、平台一步步教学，和智阅考试书互相配合。",
 visit:"前往网站",ownProject:"自家项目",
-footer:"智阅出版 SmartRead Publishing v3.5.0・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费线上阅读不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
+footer:"智阅出版 SmartRead Publishing v3.6.0・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费线上阅读不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
 metaPages:"页数",metaFormat:"格式",metaStatus:"状态",metaCats:"分类",
 facadePrep:"门面书筹备中",facadeReady:"门面书已上架",browseCat:"看这类书",themeDark:"深色",themeLight:"浅色",themeToDark:"切换深色模式",themeToLight:"切换浅色模式",weekly:"本周主打",mascotCaption:"智页 Pagewise 陪你慢慢读",mascotRecommend:"智页推介",mascotRecommendSub:"六类门面书全部免费线上阅读",shelfTitle:"免费书架",shelfHint:"横向滑动看更多 →",searchBtn:"搜寻",mascotAlt:"智阅出版吉祥物智页 Pagewise",logoAlt:"智页 Pagewise 标志",freeSix:"六类门面",classicTitle:"免费经典专区",classicSub:"公用领域经典，改写筹备中：全本完成才公开，不逐章、不上样章，每周公开一本；完成后全书免费线上阅读、不收款，试阅即全书免费。首批经典（与免费工具书分开计），书尾会宣传智阅收费书（考试精读和专业教学书）和故事台。",classicPrepBadge:"筹备中・完成后免费线上阅读",classicEyebrow:"Free Classics",fabTop:"回顶",fabSearch:"搜寻书库",fabBig:"大字",share:"复制分享连结",copied:"已复制连结",moreFilters:"更多分类筛选",lineBooks:"这条线的书",modeGeneralFull:"一般模式",staticIndex:"书目索引（文字版・共 35 项）",staticIndexIntro:"智阅出版完整书目文字索引：10 本免费工具书、6 本儿童免费绘本、2 项免费试阅、6 项即将推出・收费书（考试精读和专业教学书，未定价、未收款）、11 项筹备中（完成后免费，含免费经典 8 本）。除考试精读和专业教学书收费外，其余免费；没有广告，线上阅读不用登录。",staticGroupFree:"免费线上阅读（16 本）",staticGroupPreview:"免费试阅（2 项）",staticGroupSoon:"即将推出・收费书（6 项，未定价、未收款）",staticGroupPrep:"筹备中・完成后免费（11 项，含免费经典 8 本）"},
 en:{skip:"Skip to main content",brand:"SmartRead",langLabel:"Language",tabHome:"Home",tabLibrary:"Library",tabFree:"Free Books",tabLines:"Four Lines",tabLinks:"Links",tabReader:"Read",
@@ -786,7 +795,7 @@ link1t:"Senior Digital Academy",link1p:"Free digital courses for seniors: 14 app
 link2t:"AI TV Network HK",link2p:"News and tech channel website: programme catch-up, study notes, and the SmartRead section under Info Tech.",
 link3t:"Learn AI・Use Tech HK (YouTube)",link3p:"Tech channel: exam study series and step-by-step platform tutorials that pair with SmartRead exam books.",
 visit:"Visit site",ownProject:"Our project",
-footer:"SmartRead Publishing v3.5.0 — one book, one world. No ads, no tracking; free online readings need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
+footer:"SmartRead Publishing v3.6.0 — one book, one world. No ads, no tracking; free online readings need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
 metaPages:"Pages",metaFormat:"Format",metaStatus:"Status",metaCats:"Categories",
 facadePrep:"Showcase book in preparation",facadeReady:"Showcase book available",browseCat:"Browse this category",themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark mode",themeToLight:"Switch to light mode",weekly:"Book of the week",mascotCaption:"Pagewise reads slowly with you",mascotRecommend:"Pagewise picks",mascotRecommendSub:"All six showcase books are free",shelfTitle:"Free bookshelf",shelfHint:"Scroll sideways for more →",searchBtn:"Search",mascotAlt:"SmartRead mascot Pagewise",logoAlt:"Pagewise logo",freeSix:"Six Categories",classicTitle:"Free Classics Zone",classicSub:"Public-domain classics being retold: each book is published only when the full book is complete — one new book each week, no chapter-by-chapter release, no sample chapters. Once complete, the whole book is free to read online with no payment; the preview is the full book. First batch counted separately from the free how-to booklets; each book ends with a note about SmartRead paid books (exam study and professional how-to) and the story channel.",classicPrepBadge:"In preparation — free online reading when complete",classicEyebrow:"Free Classics",fabTop:"Top",fabSearch:"Search",fabBig:"Large text",share:"Copy share link",copied:"Link copied",moreFilters:"More filters",lineBooks:"Books in this line",modeGeneralFull:"Simple mode",staticIndex:"Catalogue index (text version — 35 items)",staticIndexIntro:"SmartRead Publishing full catalogue in text form: 10 free how-to booklets, 6 free children’s picture books, 2 free previews, 6 coming-soon paid books (exam study and professional how-to; not priced or sold yet) and 11 in preparation (free when complete, including 8 Free Classics). Only exam study and professional how-to books are paid; everything else is free. No ads, no sign-in to read online.",staticGroupFree:"Free online reading (16 books)",staticGroupPreview:"Free previews (2 items)",staticGroupSoon:"Coming soon — paid books (6 items, not priced or sold yet)",staticGroupPrep:"In preparation — free when complete (11 items, incl. 8 Free Classics)"}};
 const FREECATS=[
@@ -1002,7 +1011,7 @@ function coverHtml(b){
     <span class="ct">${esc(b.title[lang])}</span><span class="cc">${esc(cat)}</span></div>`;
 }
 
-/* ===== v3.5.0 分類架構＋只線上閱讀（Kenny 定案：只線上閱讀） ===== */
+/* ===== v3.6.0 分類架構＋只線上閱讀（Kenny 定案：只線上閱讀） ===== */
 const TAXO={
  line:{label:L("主線","主线","Line"),opts:{novel:L("原創小說","原创小说","Original fiction"),classic:L("公版經典","公版经典","Public-domain classics"),children:L("兒童","儿童","Children"),youth:L("青少年","青少年","Youth"),christian:L("基督教","基督教","Christian"),examtech:L("考試科技","考试科技","Exams & tech"),tools:L("免費工具書","免费工具书","Free how-to")}},
  genre:{label:L("類型","类型","Genre"),opts:{xuanhuan:L("玄幻修仙","玄幻修仙","Fantasy / cultivation"),urban:L("都市言情","都市言情","Urban romance"),mystery:L("懸疑","悬疑","Mystery"),history:L("歷史","历史","History"),scifi:L("科幻","科幻","Sci-fi"),family:L("家庭","家庭","Family"),campus:L("校園","校园","Campus"),parentchild:L("親子故事","亲子故事","Parent-child stories"),habits:L("好習慣","好习惯","Good habits"),life:L("生活技能","生活技能","Life skills"),techteach:L("科技教學","科技教学","Tech how-to"),exam:L("考試精讀","考试精读","Exam study"),faith:L("信仰故事","信仰故事","Faith stories"),classicstory:L("經典故事","经典故事","Classic stories")}},
@@ -1138,30 +1147,58 @@ function renderHome(){
   </div>`;
 }
 function chip(id,label,cls){return `<button class="chip ${cls||""}" type="button" data-filter="${id}" aria-pressed="${filter===id}">${label}</button>`}
+let filterOpen=false;
+function facetHtmlAll(){
+ return Object.entries(TAXO).map(([dim,def])=>{
+  const counts={};BOOKS.forEach(b=>{const v=bookMeta(b)[dim];(Array.isArray(v)?v:[v]).forEach(x=>counts[x]=(counts[x]||0)+1);});
+  return `<div class="facet-group"><span>${esc(def.label[lang]||def.label.zh)}</span><div class="chips" role="group" aria-label="${esc(def.label[lang]||def.label.zh)}">
+  ${Object.entries(def.opts).map(([val,label])=>`<button class="chip" type="button" data-facet="${dim}:${val}" aria-pressed="${facets[dim]===val}" ${counts[val]?"":"disabled"}>${esc(label[lang]||label.zh)}${counts[val]?" ("+counts[val]+")":""}</button>`).join("")}
+  </div></div>`;}).join("");}
+function matchAll(b){
+ const m=bookMeta(b);
+ if(!Object.entries(facets).every(([dim,val])=>!val||(Array.isArray(m[dim])?m[dim].includes(val):m[dim]===val)))return false;
+ const q=query.trim().toLowerCase(); if(!q)return true;
+ const hay=[b.title.zh,b.title.cn,b.title.en,b.desc.zh,b.desc.cn,b.desc.en,
+  ...Object.entries(m).flatMap(([dim,val])=>Array.isArray(val)?val.map(v=>taxoName(dim,v)):[taxoName(dim,val)]),
+  ...b.cats.map(catName)].join(" ").toLowerCase();
+ return hay.includes(q);}
+function sortList(list){
+ const rank={free:0,preview:1,soon:2,prep:3};
+ const arr=list.map((b,i)=>[b,i]);
+ if(sortBy==="recent")arr.sort((a,b)=>b[1]-a[1]);
+ else if(sortBy==="title")arr.sort((a,b)=>(a[0].title[lang]||a[0].title.zh).localeCompare(b[0].title[lang]||b[0].title.zh,"zh-Hant"));
+ else if(sortBy==="series")arr.sort((a,b)=>taxoName("series",bookMeta(a[0]).series).localeCompare(taxoName("series",bookMeta(b[0]).series),"zh-Hant")||a[1]-b[1]);
+ else arr.sort((a,b)=>rank[a[0].status]-rank[b[0].status]||b[1]-a[1]);
+ return arr.map(x=>x[0]);}
+const FTXT={filter:L("🔎 篩選","🔎 筛选","🔎 Filters"),clear:L("清除篩選","清除筛选","Clear filters"),sort:L("排序","排序","Sort"),rec:L("推薦","推荐","Recommended"),recent:L("最近更新","最近更新","Recently updated"),byTitle:L("書名","书名","Title"),bySeries:L("系列","系列","Series")};
+function filterBarHtml(count,prefix){
+ const active=Object.values(facets).filter(Boolean).length+(query.trim()?1:0);
+ return `<div class="filterbar${filterOpen?" open":""}" role="search">
+ <div class="search-row"><input id="${prefix}Search" type="search" value="${esc(query)}" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("searchLabel"))}">
+ <button class="btn" type="button" data-filter-search="${prefix}">${t("searchBtn")}</button></div>
+ <button class="btn amber filter-toggle" type="button" data-filter-toggle aria-expanded="${filterOpen}">${FTXT.filter[lang]||FTXT.filter.zh}${active?"（"+active+"）":""}</button>
+ <div class="facet-wrap"><div class="facet-panel">${facetHtmlAll()}</div>
+ <div class="sort-row"><label><b>${FTXT.sort[lang]||FTXT.sort.zh}</b>
+ <select data-sort-sel aria-label="${FTXT.sort[lang]||FTXT.sort.zh}">
+  <option value="recommend" ${sortBy==="recommend"?"selected":""}>${FTXT.rec[lang]||FTXT.rec.zh}</option>
+  <option value="recent" ${sortBy==="recent"?"selected":""}>${FTXT.recent[lang]||FTXT.recent.zh}</option>
+  <option value="title" ${sortBy==="title"?"selected":""}>${FTXT.byTitle[lang]||FTXT.byTitle.zh}</option>
+  <option value="series" ${sortBy==="series"?"selected":""}>${FTXT.bySeries[lang]||FTXT.bySeries.zh}</option></select></label>
+ <button class="chip" type="button" data-filter-clear>${FTXT.clear[lang]||FTXT.clear.zh}</button>
+ <span aria-live="polite"><b>${t("resultCount").replace("{n}",count)}</b></span></div></div></div>`;}
+function bindFilterBar(root,rerender){
+ root.querySelectorAll("[data-facet]").forEach(btn=>btn.addEventListener("click",()=>{
+  const [dim,val]=btn.dataset.facet.split(":");facets[dim]=facets[dim]===val?null:val;rerender();}));
+ root.querySelectorAll("[data-filter-toggle]").forEach(b=>b.addEventListener("click",()=>{filterOpen=!filterOpen;rerender();}));
+ root.querySelectorAll("[data-filter-clear]").forEach(b=>b.addEventListener("click",()=>{
+  facets={line:null,genre:null,age:null,format:null,series:null,state:null,langs:null};query="";rerender();}));
+ root.querySelectorAll("[data-sort-sel]").forEach(sel=>sel.addEventListener("change",e=>{sortBy=e.target.value;rerender();}));
+ root.querySelectorAll("input[type=search]").forEach(box=>box.addEventListener("input",()=>{
+  query=box.value;const pos=box.selectionStart,id=box.id;rerender();
+  const nb=document.getElementById(id);if(nb){nb.focus();nb.setSelectionRange(pos,pos);}}));
+ root.querySelectorAll("[data-filter-search]").forEach(b=>b.addEventListener("click",rerender));}
 function renderLibrary(){
-  const q=query.trim().toLowerCase();
-  const rank={free:0,preview:1,soon:2,prep:3};
-  const matchFacet=b=>{const m=bookMeta(b);
-    return Object.entries(facets).every(([dim,val])=>!val||(Array.isArray(m[dim])?m[dim].includes(val):m[dim]===val));};
-  let list=BOOKS.map((b,i)=>[b,i]).filter(([b])=>{
-    if(!matchFacet(b))return false;
-    if(!q)return true;
-    const m=bookMeta(b);
-    const hay=[b.title.zh,b.title.cn,b.title.en,b.desc.zh,b.desc.cn,b.desc.en,
-      ...Object.entries(m).flatMap(([dim,val])=>Array.isArray(val)?val.map(v=>taxoName(dim,v)):[taxoName(dim,val)]),
-      ...b.cats.map(catName)].join(" ").toLowerCase();
-    return hay.includes(q);
-  });
-  if(sortBy==="recent")list.sort((a,b)=>((bookMeta(b[0]).updated||"")<(bookMeta(a[0]).updated||"")?-1:1)||b[1]-a[1]);
-  else if(sortBy==="title")list.sort((a,b)=>(a[0].title[lang]||a[0].title.zh).localeCompare(b[0].title[lang]||b[0].title.zh,"zh-Hant"));
-  else if(sortBy==="series")list.sort((a,b)=>taxoName("series",bookMeta(a[0]).series).localeCompare(taxoName("series",bookMeta(b[0]).series),"zh-Hant")||a[1]-b[1]);
-  else list.sort((a,b)=>rank[a[0].status]-rank[b[0].status]||b[1]-a[1]);
-  list=list.map(([b])=>b);
-  const facetHtml=Object.entries(TAXO).map(([dim,def])=>{
-    const counts={};BOOKS.forEach(b=>{const v=bookMeta(b)[dim];(Array.isArray(v)?v:[v]).forEach(x=>counts[x]=(counts[x]||0)+1);});
-    return `<div class="facet-group"><span>${esc(def.label[lang]||def.label.zh)}</span><div class="chips" role="group" aria-label="${esc(def.label[lang]||def.label.zh)}">
-    ${Object.entries(def.opts).map(([val,label])=>`<button class="chip" type="button" data-facet="${dim}:${val}" aria-pressed="${facets[dim]===val}" ${counts[val]?"":"disabled"}>${esc(label[lang]||label.zh)}${counts[val]?" ("+counts[val]+")":""}</button>`).join("")}
-    </div></div>`;}).join("");
+  const list=sortList(BOOKS.filter(matchAll));
   const recent=BOOKS.filter(b=>bookMeta(b).updated).slice(-6).reverse();
   const seriesGroups={};BOOKS.forEach(b=>{const k=bookMeta(b).series;if(k!=="single")(seriesGroups[k]=seriesGroups[k]||[]).push(b);});
   const favBooks=(typeof favs==="function"?favs():[]).map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
@@ -1174,17 +1211,7 @@ function renderLibrary(){
   $("#page-library").innerHTML=`
   <h1 class="sec" id="libH" style="margin-top:.4rem">${t("libTitle")}</h1><p class="sec-sub">${t("libSub")}</p>
   <p class="preview-banner" role="note">⚠ ${esc(lb("banner"))}</p>
-  <div class="search-row"><input id="searchBox" type="search" value="${esc(query)}" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("searchLabel"))}">
-  <button class="btn" type="button" id="searchBtn">${t("searchBtn")}</button></div>
-  <details class="facet-panel"><summary>${esc(lb("filters"))}</summary>${facetHtml}</details>
-  <div class="sort-row"><label for="sortSel"><b>${esc(lb("sort"))}</b></label>
-  <select id="sortSel">
-    <option value="recommend" ${sortBy==="recommend"?"selected":""}>${esc(lb("rec"))}</option>
-    <option value="recent" ${sortBy==="recent"?"selected":""}>${esc(lb("recent"))}</option>
-    <option value="title" ${sortBy==="title"?"selected":""}>${esc(lb("byTitle"))}</option>
-    <option value="series" ${sortBy==="series"?"selected":""}>${esc(lb("bySeries"))}</option>
-  </select>
-  <span aria-live="polite">${t("resultCount").replace("{n}",list.length)}</span></div>
+  ${filterBarHtml(list.length,"lib")}
   ${list.length?`<div class="grid">${list.map(b=>bookCard(b)).join("")}</div>`
     :`<div class="empty"><img src="mascot/pagewise-3d-main-transparent.webp" alt="${esc(t("mascotAlt"))}" width="150" height="120" loading="lazy"><p>${t("noResult")}</p></div>`}
   <section class="shelf-block"><h2 class="sec">${esc(lb("recent"))}</h2>
@@ -1194,12 +1221,7 @@ function renderLibrary(){
   <section class="shelf-block"><h2 class="sec">${esc(lb("hot"))}</h2><p class="shelf-note">${esc(lb("hotNote"))}</p></section>
   <section class="shelf-block"><h2 class="sec">${esc(lb("myShelf"))}</h2>
   ${favBooks.length?`<div class="grid">${favBooks.map(b=>bookCard(b)).join("")}</div>`:`<p class="shelf-note">${esc(lb("myEmpty"))}</p>`}</section>`;
-  const box=$("#searchBox");
-  box.addEventListener("input",()=>{query=box.value;const pos=box.selectionStart;renderLibrary();const nb=$("#searchBox");nb.focus();nb.setSelectionRange(pos,pos);});
-  $("#searchBtn").addEventListener("click",()=>{query=box.value;renderLibrary();$("#searchBox").focus();});
-  $("#sortSel").addEventListener("change",e=>{sortBy=e.target.value;renderLibrary();});
-  document.querySelectorAll("#page-library [data-facet]").forEach(btn=>btn.addEventListener("click",()=>{
-    const [dim,val]=btn.dataset.facet.split(":");facets[dim]=facets[dim]===val?null:val;renderLibrary();}));
+  bindFilterBar($("#page-library"),renderLibrary);
   initReveal();
 }
 function classicsHtml(headingId){
@@ -1281,7 +1303,7 @@ continueRead:"繼續閱讀",fav:"收藏",favOn:"已收藏 ★",demoNovel:"示範
 demoComic:"示範漫畫《智頁的一天》",demoComicSub:"原創示範頁・一頁 6 格・逐頁／逐格模式、縮放、對白大字清晰。正式漫畫完成先上架。",
 openReader:"開始閱讀",openComic:"睇漫畫",audio:"有聲書",audioPrep:"有聲書籌備中，完成後喺度播放。示範小說可用裝置語音朗讀。",
 tv:"電視連續劇／節目",tvPrep:"未有對應節目連結，有真連結先出掣，唔放假連結。",early:"免費閱讀",earlyPrep:"全部章節免費開放，唔鎖章、唔收款、唔使登入。",
-toc:"章節目錄",tocFree:"全書喺專業分頁閱讀器免費線上閱讀（全文遷移入閱讀器進行中，現時先睇簡介）；唔逐章拆售。",tocPrep:"全本完成後免費，唔逐章、唔上樣章。",
+toc:"章節目錄",tocFree:"全書喺專業分頁閱讀器免費線上閱讀，逐頁翻；唔逐章拆售。",tocPrep:"全本完成後免費，唔逐章、唔上樣章。",
 chapter:"第 {n} 章",prev:"上一章",next:"下一章",bookmark:"加書籤",bookmarked:"已加書籤 ★",readAloud:"語音朗讀",stopRead:"停止朗讀",
 fontSize:"字體",lineH:"行距",bg:"背景",bgLight:"晨光白",bgSepia:"護眼米",bgDark:"夜讀",script:"正文繁簡",
 pageMode:"逐頁",panelMode:"逐格",zoom:"縮放",prevPanel:"上一格",nextPanel:"下一格",youthPrep:"青少年區籌備中：《智頁少年誌》漫畫週刊製作中，完成試刊先上架，唔放假章節。",
@@ -1293,7 +1315,7 @@ continueRead:"继续阅读",fav:"收藏",favOn:"已收藏 ★",demoNovel:"示范
 demoComic:"示范漫画《智页的一天》",demoComicSub:"原创示范页・一页 6 格・逐页／逐格模式、缩放、对白大字清晰。正式漫画完成才上架。",
 openReader:"开始阅读",openComic:"看漫画",audio:"有声书",audioPrep:"有声书筹备中，完成后在这里播放。示范小说可用装置语音朗读。",
 tv:"电视连续剧／节目",tvPrep:"未有对应节目连结，有真连结才出按钮，不放假连结。",early:"免费阅读",earlyPrep:"全部章节免费开放，不锁章、不收款、不用登录。",
-toc:"章节目录",tocFree:"全书在专业分页阅读器免费线上阅读（全文迁入阅读器进行中，现时先看简介）；不逐章拆售。",tocPrep:"全本完成后免费，不逐章、不上样章。",
+toc:"章节目录",tocFree:"全书在专业分页阅读器免费线上阅读，逐页翻；不逐章拆售。",tocPrep:"全本完成后免费，不逐章、不上样章。",
 chapter:"第 {n} 章",prev:"上一章",next:"下一章",bookmark:"加书签",bookmarked:"已加书签 ★",readAloud:"语音朗读",stopRead:"停止朗读",
 fontSize:"字体",lineH:"行距",bg:"背景",bgLight:"晨光白",bgSepia:"护眼米",bgDark:"夜读",script:"正文繁简",
 pageMode:"逐页",panelMode:"逐格",zoom:"缩放",prevPanel:"上一格",nextPanel:"下一格",youthPrep:"青少年区筹备中：《智页少年志》漫画周刊制作中，完成试刊才上架，不放假章节。",
@@ -1305,7 +1327,7 @@ continueRead:"Continue reading",fav:"Favourite",favOn:"Favourited ★",demoNovel
 demoComic:"Demo comic: A Day with Pagewise",demoComicSub:"Original demo page, 6 panels, page/panel modes, zoom, clear large dialogue. Real comics appear when complete.",
 openReader:"Start reading",openComic:"Read comic",audio:"Audiobook",audioPrep:"Audiobooks in preparation — they will play here when ready. The demo novel can be read aloud by your device.",
 tv:"TV series / programmes",tvPrep:"No matching programme link yet — buttons appear only with real links.",early:"Free reading",earlyPrep:"All chapters free and open — no locked chapters, no payment, no sign-in.",
-toc:"Contents",tocFree:"Read the full book free in the paginated reader (full-text migration into the reader in progress; summary for now). Not sold chapter by chapter.",tocPrep:"Free when the full book is complete — no chapter-by-chapter release, no sample chapters.",
+toc:"Contents",tocFree:"Read the full book free in the paginated reader, page by page. Not sold chapter by chapter.",tocPrep:"Free when the full book is complete — no chapter-by-chapter release, no sample chapters.",
 chapter:"Chapter {n}",prev:"Previous chapter",next:"Next chapter",bookmark:"Bookmark",bookmarked:"Bookmarked ★",readAloud:"Read aloud",stopRead:"Stop reading",
 fontSize:"Text size",lineH:"Line spacing",bg:"Background",bgLight:"Morning white",bgSepia:"Warm cream",bgDark:"Night",script:"Text script",
 pageMode:"Page",panelMode:"Panel",zoom:"Zoom",prevPanel:"Previous panel",nextPanel:"Next panel",youthPrep:"Youth zone in preparation: the Pagewise Youth comic weekly is in production and appears only when the trial issue is complete.",
@@ -1412,11 +1434,11 @@ function comicHtml(){
   <button class="tool-btn" data-comic="next" ${comicState.panel>=COMIC.length-1?"disabled":""}>${rt("nextPanel")} →</button>
  </div>
  <div class="comic-wrap" style="transform:scale(${comicState.zoom});margin-bottom:${(comicState.zoom-1)*220}px"><div class="comic-grid">${panels}</div></div></div>`;}
-/* ===== v3.5.0 專業分頁閱讀器（借模式，原創設計） ===== */
+/* ===== v3.6.0 專業分頁閱讀器（借模式，原創設計） ===== */
 const PSTR={
-zh:{close:"關閉閱讀器",toc:"目錄",settings:"字體與背景",search:"書內搜尋",searchPh:"輸入關鍵字搜尋全書…",noResults:"搵唔到相關內容",position:"位置",pageOf:"第 {a} 頁／共 {b} 頁",chapterPage:"本章第 {a} 頁／共 {b} 頁",prevPage:"上一頁",nextPage:"下一頁",preview:"線上試讀簡介",previewNote:"呢度係線上試讀簡介；全書將喺專業分頁閱讀器免費線上閱讀（全文遷移入閱讀器進行中）。",hint:"撳左右邊或左右撥翻頁",bookmarks:"書籤",endBook:"全書完（示範）"},
-cn:{close:"关闭阅读器",toc:"目录",settings:"字体与背景",search:"书内搜寻",searchPh:"输入关键字搜寻全书…",noResults:"找不到相关内容",position:"位置",pageOf:"第 {a} 页／共 {b} 页",chapterPage:"本章第 {a} 页／共 {b} 页",prevPage:"上一页",nextPage:"下一页",preview:"线上试读简介",previewNote:"这里是线上试读简介；全书将在专业分页阅读器免费线上阅读（全文迁入阅读器进行中）。",hint:"按左右边或左右拨翻页",bookmarks:"书签",endBook:"全书完（示范）"},
-en:{close:"Close reader",toc:"Contents",settings:"Text & background",search:"Search in book",searchPh:"Search the whole book…",noResults:"No matches found",position:"Position",pageOf:"Page {a} of {b}",chapterPage:"Chapter page {a} of {b}",prevPage:"Previous page",nextPage:"Next page",preview:"Read preview online",previewNote:"Online preview summary; the full book will be free to read in the paginated reader (full-text migration into the reader in progress).",hint:"Tap the edges or swipe to turn pages",bookmarks:"Bookmarks",endBook:"End of book (demo)"}};
+zh:{close:"關閉閱讀器",toc:"目錄",settings:"字體與背景",search:"書內搜尋",searchPh:"輸入關鍵字搜尋全書…",noResults:"搵唔到相關內容",position:"位置",pageOf:"第 {a} 頁／共 {b} 頁",chapterPage:"本章第 {a} 頁／共 {b} 頁",prevPage:"上一頁",nextPage:"下一頁",preview:"線上試讀簡介",previewNote:"全書喺專業分頁閱讀器免費線上閱讀。",hint:"撳左右邊或左右撥翻頁",bookmarks:"書籤",endBook:"全書完（示範）"},
+cn:{close:"关闭阅读器",toc:"目录",settings:"字体与背景",search:"书内搜寻",searchPh:"输入关键字搜寻全书…",noResults:"找不到相关内容",position:"位置",pageOf:"第 {a} 页／共 {b} 页",chapterPage:"本章第 {a} 页／共 {b} 页",prevPage:"上一页",nextPage:"下一页",preview:"线上试读简介",previewNote:"全书在专业分页阅读器免费线上阅读。",hint:"按左右边或左右拨翻页",bookmarks:"书签",endBook:"全书完（示范）"},
+en:{close:"Close reader",toc:"Contents",settings:"Text & background",search:"Search in book",searchPh:"Search the whole book…",noResults:"No matches found",position:"Position",pageOf:"Page {a} of {b}",chapterPage:"Chapter page {a} of {b}",prevPage:"Previous page",nextPage:"Next page",preview:"Read preview online",previewNote:"Read the full book free in the paginated reader.",hint:"Tap the edges or swipe to turn pages",bookmarks:"Bookmarks",endBook:"End of book (demo)"}};
 function pt(k){return (PSTR[lang]&&PSTR[lang][k])||PSTR.zh[k]||k}
 DEMO.chapters[0].zh.push("阿晴輕輕翻開信，紙邊微微發黃，字跡卻很清楚。她讀了第一行，便停下來望向窗外。","窗外的街道剛下完雨，石板路亮亮的，像一條慢慢流動的小河。","「這封信，寫給每一個趕時間的人。」婆婆在櫃檯後慢慢說，「叫人記得，讀書不用趕。」","阿晴把信放回書裡，決定借走這本書，回家一頁一頁慢慢讀。");
 DEMO.chapters[0].cn.push("阿晴轻轻翻开信，纸边微微发黄，字迹却很清楚。她读了第一行，便停下来望向窗外。","窗外的街道刚下完雨，石板路亮亮的，像一条慢慢流动的小河。","「这封信，写给每一个赶时间的人。」婆婆在柜台后慢慢说，「叫人记得，读书不用赶。」","阿晴把信放回书里，决定借走这本书，回家一页一页慢慢读。");
@@ -1449,12 +1471,15 @@ function novelPages(){
  const counts={};pages.forEach(pg=>{if(!pg.end)counts[pg.ch]=(counts[pg.ch]||0)+1;});
  pages.forEach(pg=>pg.chapTotal=counts[pg.ch]||1);
  return pages;}
+const BOOK_PAGES={whatsapp:19,zoom:19,wechat:19,"canva-free":19,iamsmart:19,octopus:19,antiscam:19,photo:19,windows11:20,macos:20,manmanlai:21,yiqiwan:21,wanan:21,gongyuan:21,qingcai:21,shuaya:21,"az802-ep1":11,"canva-ch1":7};
 function bookPages(b){
+ const n=BOOK_PAGES[b.id];
+ if(n){const dir=(novelState.script==="cn"&&(b.id==="qingcai"||b.id==="shuaya"))?b.id+"-zh":b.id;
+  const pages=Array.from({length:n},(_,i)=>({ch:0,chapPage:i,chapTotal:n,paras:[],img:"books/"+dir+"/p"+String(i+1).padStart(2,"0")+".webp"}));
+  pages.push({ch:0,chapPage:n,chapTotal:n,end:true,bookEnd:b,paras:[]});return pages;}
  const d=b.desc[lang]||b.desc.zh;
- return [
-  {ch:0,chapPage:0,chapTotal:3,title:b.title[lang]||b.title.zh,paras:[d]},
-  {ch:0,chapPage:1,chapTotal:3,paras:[pt("previewNote"),rt("tocFree")]},
-  {ch:0,chapPage:2,chapTotal:3,end:true,bookEnd:b,paras:[]}];}
+ return [{ch:0,chapPage:0,chapTotal:1,title:b.title[lang]||b.title.zh,paras:[d]},
+  {ch:0,chapPage:1,chapTotal:1,end:true,bookEnd:b,paras:[]}];}
 function comicPages(){
  if(comicState.mode==="panel")return COMIC.map((p,i)=>({ch:0,chapPage:i,chapTotal:COMIC.length,panels:[i]}));
  return [{ch:0,chapPage:0,chapTotal:2,panels:[0,1,2]},{ch:0,chapPage:1,chapTotal:2,panels:[3,4,5]}];}
@@ -1470,15 +1495,18 @@ function proTitle(){
  const b=BOOKS.find(x=>x.id===pro.bookId);return b?(b.title[lang]||b.title.zh):"";}
 function openPro(kind,bookId){
  pro={kind,bookId:bookId||null,page:0,panel:null,query:""};
+ if(kind==="book"&&bookId){try{const all=JSON.parse(localStorage.getItem("sr-book-progress")||"{}");pro.page=all[bookId]||0;}catch(e){} if(isSpread())pro.page-=pro.page%2;}
  if(kind==="novel"){const pages=novelPages();const i=pages.findIndex(pg=>pg.ch===novelState.ch&&!pg.end);
   pro.page=Math.max(0,i);if(isSpread())pro.page-=pro.page%2;}
  document.body.style.overflow="hidden";renderPro();}
 function closePro(){pro=null;document.body.style.overflow="";
- const el=document.getElementById("proReader");if(el)el.remove();renderReader();}
+ const el=document.getElementById("proReader");if(el)el.remove();renderLibrary();renderReader();initReveal();}
 function proGo(page){
  const pages=proPages();if(!pages.length)return;
+ [page+2,page+3].forEach(i=>{if(pages[i]&&pages[i].img){const im=new Image();im.src=pages[i].img;}});
  pro.page=Math.max(0,Math.min(pages.length-1,page));
  if(pro.kind==="novel"){novelState.ch=pages[pro.page].ch;saveNovel();}
+ if(pro.kind==="book"&&pro.bookId){try{const all=JSON.parse(localStorage.getItem("sr-book-progress")||"{}");all[pro.bookId]=pro.page;localStorage.setItem("sr-book-progress",JSON.stringify(all));}catch(e){}}
  renderPro();}
 function proPageHtml(pg,idx,total){
  if(pro.kind==="comic"){
@@ -1491,6 +1519,7 @@ function proPageHtml(pg,idx,total){
   return `<div class="pr-page"><div class="pr-end"><h3 class="pr-h">${last?pt("endBook"):rt("chapterEnd")}</h3>
   ${pg.bookEnd?`<div class="reader-tools" style="justify-content:center">${dlBtn(pg.bookEnd)}</div>`:""}
   ${ytBtns(true)}</div><p class="pr-pageno">${idx+1} / ${total}</p></div>`;}
+ if(pg.img)return `<div class="pr-page imgpage"><img class="pr-img" src="${pg.img}" alt="${esc(proTitle())} ${idx+1}/${total}" loading="${idx<2?"eager":"lazy"}"><p class="pr-pageno">${idx+1} / ${total}</p></div>`;
  return `<div class="pr-page"><p class="pr-chap">${esc(proTitle())}</p>
  ${pg.title?`<h3 class="pr-h">${esc(pg.title)}</h3>`:""}
  <div class="pr-text" style="font-size:${novelState.fs}px;line-height:${novelState.lh}">${pg.paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
@@ -1502,7 +1531,7 @@ function proPanelHtml(pages){
   if(pro.kind==="novel")items=DEMO.chapters.map((c,i)=>{
    const pi=pages.findIndex(pg=>pg.ch===i&&!pg.end);
    return `<button class="pr-result" type="button" data-pro-go="${pi}">${esc(c.t[lang]||c.t.zh)}<br><small>${pt("position")} #${pi+1}/${pages.length}</small></button>`;}).join("");
-  else items=pages.map((pg,i)=>`<button class="pr-result" type="button" data-pro-go="${i}">${pt("pageOf").replace("{a}",i+1).replace("{b}",pages.length)}</button>`).join("");
+  else items=pages.map((pg,i)=>pg.end?"":`<button class="pr-result" type="button" data-pro-go="${i}">${pt("pageOf").replace("{a}",i+1).replace("{b}",pages.length-1)}</button>`).join("");
   const bm=bookmarks();
   return `<div class="pr-panel" role="dialog" aria-label="${pt("toc")}"><h3>☰ ${pt("toc")}</h3>${items}
   ${bm.length?`<h3>🔖 ${pt("bookmarks")}</h3><p>${bm.map(x=>esc(x)).join("、")}</p>`:""}</div>`;}
@@ -1624,7 +1653,7 @@ window.addEventListener("resize",()=>{if(!pro)return;clearTimeout(proResizeT);
 function renderReader(){
  const el=$("#page-reader"); if(!el)return;
  const zones=["all","children","youth","classics","novel","tech"];
- const list=zoneBooks(readerZone);
+ const list=sortList(zoneBooks(readerZone).filter(matchAll));
  const favBooks=favs().map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
  let prog=null; try{prog=JSON.parse(localStorage.getItem("sr-progress")||"null")}catch(e){}
  el.innerHTML=`<div class="reader-hero"><p class="eyebrow">SmartRead Reader</p>
@@ -1646,8 +1675,10 @@ function renderReader(){
  </div>
  <h2 class="sec">${RSTR[lang].zones[readerZone]||""}</h2>
  ${readerZone==="youth"?`<p class="shelf-note">${rt("youthPrep")}</p>`:""}
- <div class="reader-grid">${list.map(b=>bookCard(b)).join("")}</div>`;
+ ${filterBarHtml(list.length,"reader")}
+ <div class="reader-grid">${list.length?list.map(b=>bookCard(b)).join(""):`<p class="shelf-note">${t("noResult")}</p>`}</div>`;
  el.querySelectorAll("[data-zone]").forEach(b=>b.addEventListener("click",()=>{readerZone=b.dataset.zone;renderReader();}));
+ bindFilterBar(el,renderReader);
  el.querySelectorAll("[data-reader-open]").forEach(b=>b.addEventListener("click",()=>{
    openPro(b.dataset.readerOpen==="novel"?"novel":"comic");}));
  el.querySelectorAll("[data-novel]").forEach(b=>b.addEventListener("click",()=>{
@@ -1757,7 +1788,7 @@ $("#fabBig").addEventListener("click",()=>{bigFont=!bigFont;
   localStorage.setItem("sr-big",bigFont?"1":"0");applyBig();});
 $("#fabTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"}));
 $("#fabSearch").addEventListener("click",()=>{showTab("library",false);
-  window.scrollTo({top:0});const b=$("#searchBox");if(b)b.focus();});
+  window.scrollTo({top:0});const b=$("#libSearch");if(b)b.focus();});
 window.addEventListener("scroll",()=>{
   $("#fabTop").classList.toggle("show",window.scrollY>420);},{passive:true});
 function routeFromHash(h){
@@ -1766,6 +1797,8 @@ function routeFromHash(h){
   if(m){showTab(m[1],false);return;}
   const r=h.match(/^#\/reader\/(novel|comic)$/);
   if(r){showTab("reader",false);openPro(r[1]);return;}
+  const rd=h.match(/^#\/read\/([a-z0-9-]+)$/);
+  if(rd&&BOOK_PAGES[rd[1]]){showTab("library",false);openPro("book",rd[1]);return;}
   const b=h.match(/^#\/book\/([a-z0-9-]+)$/);
   if(b&&BOOKS.some(x=>x.id===b[1])){showTab("library",false);openDetail(b[1]);}
 }
