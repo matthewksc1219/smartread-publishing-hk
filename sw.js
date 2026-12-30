@@ -1,4 +1,4 @@
-const CACHE = "smartread-v3.9.0";
+const CACHE = "smartread-v3.9.1";
 const ASSETS = [
   "./",
   "index.html",
