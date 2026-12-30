@@ -483,7 +483,7 @@ main{padding-bottom:7rem}
 .shelf-block{margin-top:1.4rem}
 @media(max-width:600px){.facet-group{flex-direction:column;gap:.2rem}.facet-group>span{padding-top:0}}
 
-/* v3.8.0 audiobook zone */
+/* v3.9.0 audiobook zone */
 .audio-hero{background:linear-gradient(135deg,#123C33,#0F766E);color:#FFF8E6;border-radius:22px;padding:1.2rem;margin:1rem 0}
 .audio-hero h2{color:#fff;margin:.2rem 0}.audio-hero p{color:#EDE3C8}
 .audio-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:.8rem 0}
@@ -507,7 +507,7 @@ html.dark .audio-ch[aria-current="true"]{background:#2A3F34}
 .pr-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px}
 .pr-page.imgpage{padding:.4rem}
 
-/* ===== v3.8.0 iPad search/filter toolbar + cross-platform usability ===== */
+/* ===== v3.9.0 iPad search/filter toolbar + cross-platform usability ===== */
 /* Header never overflows: shrink brand/nav/tools on tablet widths */
 .top-in{min-width:0}
 .top-tools{flex:0 1 auto}
@@ -585,6 +585,96 @@ body[data-tab="library"] .fab button:nth-child(2),body[data-tab="reader"] .fab b
 }
 dialog:not([open]){display:none}
 dialog[open]{position:fixed;inset:0;margin:auto;max-height:92dvh;overflow:auto;z-index:120}
+
+/* ===== v3.9.0 三種模式（長者/兒童/一般進階）+ 平板優先 ===== */
+.aud-gate{margin:0 0 1.1rem;background:var(--free-bg);border:2px solid var(--amber2);border-radius:24px;padding:1.1rem}
+.aud-gate h2{margin:.15rem 0 .3rem;color:var(--heading);font-size:1.5rem}
+.aud-gate p{margin:.2rem 0 .8rem;color:var(--muted)}
+.aud-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+.aud-card{display:flex;gap:1rem;align-items:center;text-align:left;font:inherit;cursor:pointer;width:100%;
+  background:var(--card);color:var(--ink);border:2.5px solid var(--line);border-radius:20px;padding:1rem;min-height:96px}
+.aud-card .aud-ic{font-size:2.6rem;line-height:1;flex:0 0 auto}
+.aud-card b{display:block;font-size:1.35rem;color:var(--heading);font-family:"Songti TC","Noto Serif TC",serif}
+.aud-card span{color:var(--muted);font-size:1rem}
+.aud-card[aria-pressed="true"]{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.35)}
+.aud-card .aud-now{margin-left:auto;flex:0 0 auto;font-weight:800;color:#B45309}
+@media(min-width:700px){.aud-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.aud-card{flex-direction:column;align-items:flex-start;min-height:168px}.aud-card .aud-now{margin-left:0}}
+.mode-hero{border-radius:24px;padding:1.3rem;margin-bottom:1.1rem}
+.mode-hero h1{margin:.25rem 0 .4rem;font-size:clamp(1.9rem,5vw,2.9rem)}
+.mode-hero p{margin:.3rem 0 1rem;max-width:36em}
+.senior-hero{background:linear-gradient(135deg,#0B2E26,#0F766E);color:#FFFDF7}
+.senior-hero h1{color:#fff}.senior-hero p{color:#EDE3C8;font-size:1.15rem}
+.kids-hero{background:linear-gradient(135deg,#F59E0B,#F97316 55%,#EC4899);color:#fff}
+.kids-hero h1{color:#fff}.kids-hero p{color:#FFF7ED;font-size:1.12rem}
+.kids-hero .pw-kids{width:150px;height:120px;object-fit:cover;object-position:center 46%;display:block}
+.big-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;margin:1rem 0}
+@media(min-width:700px){.big-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.big-act{display:flex;align-items:center;gap:.9rem;font:inherit;font-weight:800;cursor:pointer;text-align:left;
+  background:var(--card);color:var(--heading);border:2.5px solid var(--green2);border-radius:20px;padding:1rem;min-height:88px;font-size:1.2rem;width:100%}
+.big-act .ba-ic{font-size:2.2rem;line-height:1}
+.big-act small{display:block;font-weight:600;color:var(--muted);font-size:.95rem}
+.parent-tip{background:#FFF6DE;border:2px dashed var(--amber2);border-radius:20px;padding:1.1rem;margin:1.1rem 0;color:#5B3A08}
+html.dark .parent-tip{background:#2A3F34;color:#F6D9A8}
+.parent-tip h2{margin:.1rem 0 .4rem;color:inherit}
+.age-band{margin-top:1.4rem}
+.kids-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+@media(min-width:700px){.kids-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.kids-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kid-book{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:.8rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.kid-book .cover{width:100%}
+.kid-book h3{margin:0;font-size:1.3rem;color:var(--heading);line-height:1.3}
+.kid-book .kid-age{font-weight:800;color:#B45309}
+.kid-book .btn{min-height:60px;font-size:1.15rem;width:100%}
+/* 長者模式：特大字、大掣、高對比、少步驟（收起分類標籤/篩選細節） */
+body.mode-senior{--fs:21px;--tap:64px;--muted:#33473C;--line:#B9A678;--heading:#0B2E26}
+html.dark body.mode-senior{--muted:#E8F0E9;--heading:#FFE9B8}
+body.mode-senior .taxo-tags,body.mode-senior .meta,body.mode-senior .hint,
+body.mode-senior .facet-panel,body.mode-senior .sort-row,body.mode-senior .fab{display:none!important}
+body.mode-senior .btn,body.mode-senior .chip,body.mode-senior select,
+body.mode-senior .mode-btn,body.mode-senior .theme-btn{min-height:56px;font-size:1.05rem}
+body.mode-senior .book-actions .btn{min-height:60px;font-size:1.1rem;padding:.5rem 1.2rem}
+body.mode-senior .book-body h3{font-size:1.4rem}
+body.mode-senior .book-body p{font-size:1.08rem;color:var(--ink)}
+body.mode-senior .badge{font-size:.95rem;padding:.25rem .8rem}
+body.mode-senior nav.tabs button{min-height:76px;font-size:1rem}
+body.mode-senior nav.tabs button .ic{font-size:1.5rem}
+body.mode-senior .search-row input{min-height:64px;font-size:1.15rem}
+body.mode-senior .filter-toggle{min-height:64px;font-size:1.15rem}
+body.mode-senior .grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){body.mode-senior .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){body.mode-senior .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.mode-senior .book .cover{flex-basis:132px}
+body.mode-senior *{animation:none!important;transition:none!important}
+/* 兒童模式：大圖少字、圓角、零負面文案區 */
+body.mode-kids{--fs:19px;--tap:60px}
+body.mode-kids .taxo-tags,body.mode-kids .meta,body.mode-kids .facet-panel,
+body.mode-kids .sort-row,body.mode-kids .preview-banner{display:none!important}
+body.mode-kids .book{border-radius:24px;border-width:2.5px}
+body.mode-kids .book-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.mode-kids .book-body h3{font-size:1.3rem}
+body.mode-kids .book-actions .btn{min-height:56px;font-size:1.08rem}
+body.mode-kids nav.tabs button{min-height:72px;font-size:.98rem}
+body.mode-kids .chip,body.mode-kids select,body.mode-kids .mode-btn,body.mode-kids .theme-btn{min-height:52px}
+/* 平板優先：iPad 橫直觸控目標 ≥48px、書架 3–4 本一行、篩選唔遮內容 */
+@media(min-width:700px) and (max-width:1366px){
+  .chip{min-height:48px;font-size:.98rem;padding:.35rem 1rem}
+  select,.mode-btn,.theme-btn{min-height:48px}
+  .book-actions .btn{min-height:52px}
+  .fab button{min-height:52px;min-width:52px}
+  .pr-btn{min-width:52px;min-height:52px}
+  .filterbar{position:static}
+  .filterbar .search-row{top:calc(var(--header-h) + 2px)}
+  nav.tabs button{min-height:68px}
+}
+@media(min-width:700px) and (max-width:899px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1180px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:700px){.reader-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.reader-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#modeSel{max-width:none}
+@media(max-width:640px){#modeSel{font-size:.82rem;padding:.2rem .35rem}.aud-card b{font-size:1.22rem}.aud-card .aud-ic{font-size:2.2rem}}
+@media(min-width:641px) and (max-width:1180px){#modeSel{max-width:150px}}
+@media(min-width:900px){.facet-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.facet-group{flex-direction:column;align-items:stretch;gap:.15rem}.facet-group>span{min-width:0}}
 </style>
 </head>
 <body>
@@ -610,7 +700,7 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:92dvh;overflow:auto;z
         <option value="cn">简体</option>
         <option value="en">EN</option>
       </select>
-      <button class="mode-btn" id="modeBtn" type="button" aria-pressed="false"></button>
+      <label class="sr" for="modeSel" id="modeLabel">模式</label><select id="modeSel" class="mode-btn" aria-label="模式"></select>
       <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false"></button>
     </div>
   </div>
@@ -743,7 +833,7 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:92dvh;overflow:auto;z
 </div>
 </details>
 </section>
-<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.8.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
+<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.9.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
 <div class="fab" role="group" aria-label="Quick actions">
   <button type="button" class="fab-top" id="fabTop">↑ <span data-i18n="fabTop">返頂</span></button>
   <button type="button" id="fabSearch">⌕ <span data-i18n="fabSearch">搜尋</span></button>
@@ -752,7 +842,7 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:92dvh;overflow:auto;z
 <dialog id="bookDlg" aria-labelledby="dlgTitle"><div class="dlg-in" id="dlgIn"></div></dialog>
 <script>
 "use strict";
-/* v3.8.0 old-browser degradation: never white-screen */
+/* v3.9.0 old-browser degradation: never white-screen */
 if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
 try{localStorage.setItem("__sr_t","1");localStorage.removeItem("__sr_t");}
 catch(e){try{var __mem={};Object.defineProperty(window,"localStorage",{value:{
@@ -806,7 +896,7 @@ link1t:"老友記數碼學堂",link1p:"長者免費數碼課程，14 個軟件�
 link2t:"AI 電視網絡 HK",link2p:"新聞台同科技台網站，節目重溫、溫習筆記，智閱專區入口喺資訊科技區。",
 link3t:"學 AI・用科技 HK（YouTube）",link3p:"科技台頻道：公開考試溫習精讀班、平台一步步教學，同智閱考試書互相配合。",
 visit:"前往網站",ownProject:"自家項目",
-footer:"智閱出版 SmartRead Publishing v3.8.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
+footer:"智閱出版 SmartRead Publishing v3.9.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
 metaPages:"頁數",metaFormat:"格式",metaStatus:"狀態",metaCats:"分類",
 facadePrep:"門面書籌備中",facadeReady:"門面書已上架",browseCat:"睇呢類書",themeDark:"深色",themeLight:"淺色",themeToDark:"切換深色模式",themeToLight:"切換淺色模式",weekly:"本週主打",mascotCaption:"智頁 Pagewise 陪你慢慢讀",mascotRecommend:"智頁推介",mascotRecommendSub:"六類門面書全部免費線上閱讀",shelfTitle:"免費書架",shelfHint:"橫向滑動睇更多 →",searchBtn:"搜尋",mascotAlt:"智閱出版吉祥物智頁 Pagewise",logoAlt:"智頁 Pagewise 標誌",freeSix:"六類門面",classicTitle:"免費經典專區",classicSub:"公用領域經典，改寫籌備中：全本完成先公開，唔逐章、唔上樣章，每週公開一本；完成後全書免費線上閱讀、唔收款，試閱即全書免費。首批經典（同免費工具書分開計），書尾會宣傳智閱收費書（考試精讀同專業教學書）同故事台。",classicPrepBadge:"籌備中・完成後免費線上閱讀",classicEyebrow:"Free Classics",fabTop:"返頂",fabSearch:"搜尋書庫",fabBig:"大字",share:"複製分享連結",copied:"已複製連結",moreFilters:"更多分類篩選",lineBooks:"呢條線嘅書",modeGeneralFull:"一般模式",staticIndex:"書目索引（文字版・共 36 項）",staticIndexIntro:"智閱出版完整書目文字索引：10 本免費工具書、6 本兒童免費繪本、包公案連載（第 1–3 章文字＋有聲）、2 項免費試閱、6 項即將推出・收費書（考試精讀同專業教學書，未定價、未收款）、11 項籌備中（完成後免費，含免費經典 8 本）。除考試精讀同專業教學書收費外，其餘免費；冇廣告，線上閱讀唔使登入。",staticGroupFree:"免費線上閱讀（17 本，含包公案連載）",staticGroupPreview:"免費試閱（2 項）",staticGroupSoon:"即將推出・收費書（6 項，未定價、未收款）",staticGroupPrep:"籌備中・完成後免費（11 項，含免費經典 8 本）"},
 cn:{skip:"跳到主要内容",brand:"智阅出版",langLabel:"语言",tabHome:"首页",tabLibrary:"书库",tabFree:"免费小书",tabLines:"四条线",tabLinks:"互连",tabReader:"阅读",
@@ -853,7 +943,7 @@ link1t:"老友记数码学堂",link1p:"长者免费数码课程，14 个软件�
 link2t:"AI 电视网络 HK",link2p:"新闻台和科技台网站，节目重温、温习笔记，智阅专区入口在资讯科技区。",
 link3t:"学 AI・用科技 HK（YouTube）",link3p:"科技台频道：公开考试温习精读班、平台一步步教学，和智阅考试书互相配合。",
 visit:"前往网站",ownProject:"自家项目",
-footer:"智阅出版 SmartRead Publishing v3.8.0・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费线上阅读不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
+footer:"智阅出版 SmartRead Publishing v3.9.0・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费线上阅读不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
 metaPages:"页数",metaFormat:"格式",metaStatus:"状态",metaCats:"分类",
 facadePrep:"门面书筹备中",facadeReady:"门面书已上架",browseCat:"看这类书",themeDark:"深色",themeLight:"浅色",themeToDark:"切换深色模式",themeToLight:"切换浅色模式",weekly:"本周主打",mascotCaption:"智页 Pagewise 陪你慢慢读",mascotRecommend:"智页推介",mascotRecommendSub:"六类门面书全部免费线上阅读",shelfTitle:"免费书架",shelfHint:"横向滑动看更多 →",searchBtn:"搜寻",mascotAlt:"智阅出版吉祥物智页 Pagewise",logoAlt:"智页 Pagewise 标志",freeSix:"六类门面",classicTitle:"免费经典专区",classicSub:"公用领域经典，改写筹备中：全本完成才公开，不逐章、不上样章，每周公开一本；完成后全书免费线上阅读、不收款，试阅即全书免费。首批经典（与免费工具书分开计），书尾会宣传智阅收费书（考试精读和专业教学书）和故事台。",classicPrepBadge:"筹备中・完成后免费线上阅读",classicEyebrow:"Free Classics",fabTop:"回顶",fabSearch:"搜寻书库",fabBig:"大字",share:"复制分享连结",copied:"已复制连结",moreFilters:"更多分类筛选",lineBooks:"这条线的书",modeGeneralFull:"一般模式",staticIndex:"书目索引（文字版・共 36 项）",staticIndexIntro:"智阅出版完整书目文字索引：10 本免费工具书、6 本儿童免费绘本、包公案连载（第 1–3 章文字＋有声）、2 项免费试阅、6 项即将推出・收费书（考试精读和专业教学书，未定价、未收款）、11 项筹备中（完成后免费，含免费经典 8 本）。除考试精读和专业教学书收费外，其余免费；没有广告，线上阅读不用登录。",staticGroupFree:"免费线上阅读（17 本，含包公案连载）",staticGroupPreview:"免费试阅（2 项）",staticGroupSoon:"即将推出・收费书（6 项，未定价、未收款）",staticGroupPrep:"筹备中・完成后免费（11 项，含免费经典 8 本）"},
 en:{skip:"Skip to main content",brand:"SmartRead",langLabel:"Language",tabHome:"Home",tabLibrary:"Library",tabFree:"Free Books",tabLines:"Four Lines",tabLinks:"Links",tabReader:"Read",
@@ -900,7 +990,7 @@ link1t:"Senior Digital Academy",link1p:"Free digital courses for seniors: 14 app
 link2t:"AI TV Network HK",link2p:"News and tech channel website: programme catch-up, study notes, and the SmartRead section under Info Tech.",
 link3t:"Learn AI・Use Tech HK (YouTube)",link3p:"Tech channel: exam study series and step-by-step platform tutorials that pair with SmartRead exam books.",
 visit:"Visit site",ownProject:"Our project",
-footer:"SmartRead Publishing v3.8.0 — one book, one world. No ads, no tracking; free online readings need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
+footer:"SmartRead Publishing v3.9.0 — one book, one world. No ads, no tracking; free online readings need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
 metaPages:"Pages",metaFormat:"Format",metaStatus:"Status",metaCats:"Categories",
 facadePrep:"Showcase book in preparation",facadeReady:"Showcase book available",browseCat:"Browse this category",themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark mode",themeToLight:"Switch to light mode",weekly:"Book of the week",mascotCaption:"Pagewise reads slowly with you",mascotRecommend:"Pagewise picks",mascotRecommendSub:"All six showcase books are free",shelfTitle:"Free bookshelf",shelfHint:"Scroll sideways for more →",searchBtn:"Search",mascotAlt:"SmartRead mascot Pagewise",logoAlt:"Pagewise logo",freeSix:"Six Categories",classicTitle:"Free Classics Zone",classicSub:"Public-domain classics being retold: each book is published only when the full book is complete — one new book each week, no chapter-by-chapter release, no sample chapters. Once complete, the whole book is free to read online with no payment; the preview is the full book. First batch counted separately from the free how-to booklets; each book ends with a note about SmartRead paid books (exam study and professional how-to) and the story channel.",classicPrepBadge:"In preparation — free online reading when complete",classicEyebrow:"Free Classics",fabTop:"Top",fabSearch:"Search",fabBig:"Large text",share:"Copy share link",copied:"Link copied",moreFilters:"More filters",lineBooks:"Books in this line",modeGeneralFull:"Simple mode",staticIndex:"Catalogue index (text version — 36 items)",staticIndexIntro:"SmartRead Publishing full catalogue in text form: 10 free how-to booklets, 6 free children’s picture books, the Judge Bao serial (chapters 1–3, text + audio), 2 free previews, 6 coming-soon paid books (exam study and professional how-to; not priced or sold yet) and 11 in preparation (free when complete, including 8 Free Classics). Only exam study and professional how-to books are paid; everything else is free. No ads, no sign-in to read online.",staticGroupFree:"Free online reading (17 books, incl. Judge Bao serial)",staticGroupPreview:"Free previews (2 items)",staticGroupSoon:"Coming soon — paid books (6 items, not priced or sold yet)",staticGroupPrep:"In preparation — free when complete (11 items, incl. 8 Free Classics)"}};
 const FREECATS=[
@@ -1095,7 +1185,8 @@ const BOOKS=[
 ];
 
 let lang=localStorage.getItem("sr-lang")||"zh"; if(!STR[lang])lang="zh";
-let mode=localStorage.getItem("sr-mode")||"general"; if(mode!=="advanced")mode="general";
+let mode=localStorage.getItem("sr-mode")||"general"; if(!["general","advanced","senior","kids"].includes(mode))mode="general";
+try{const _qm=new URLSearchParams(location.search).get("mode");if(["general","advanced","senior","kids"].includes(_qm)){mode=_qm;localStorage.setItem("sr-mode",mode);}}catch(e){}
 let theme=document.documentElement.classList.contains("dark")?"dark":"light";
 let tab="home", filter="all", query="";
 const $=s=>document.querySelector(s);
@@ -1121,7 +1212,7 @@ function coverHtml(b){
     <span class="ct">${esc(b.title[lang])}</span><span class="cc">${esc(cat)}</span></div>`;
 }
 
-/* ===== v3.8.0 分類架構＋只線上閱讀（Kenny 定案：只線上閱讀） ===== */
+/* ===== v3.9.0 分類架構＋只線上閱讀（Kenny 定案：只線上閱讀） ===== */
 const TAXO={
  line:{label:L("主線","主线","Line"),opts:{novel:L("原創小說","原创小说","Original fiction"),classic:L("公版經典","公版经典","Public-domain classics"),children:L("兒童","儿童","Children"),youth:L("青少年","青少年","Youth"),christian:L("基督教","基督教","Christian"),examtech:L("考試科技","考试科技","Exams & tech"),tools:L("免費工具書","免费工具书","Free how-to")}},
  genre:{label:L("類型","类型","Genre"),opts:{xuanhuan:L("玄幻修仙","玄幻修仙","Fantasy / cultivation"),urban:L("都市言情","都市言情","Urban romance"),mystery:L("懸疑","悬疑","Mystery"),history:L("歷史","历史","History"),scifi:L("科幻","科幻","Sci-fi"),family:L("家庭","家庭","Family"),campus:L("校園","校园","Campus"),parentchild:L("親子故事","亲子故事","Parent-child stories"),habits:L("好習慣","好习惯","Good habits"),life:L("生活技能","生活技能","Life skills"),techteach:L("科技教學","科技教学","Tech how-to"),exam:L("考試精讀","考试精读","Exam study"),faith:L("信仰故事","信仰故事","Faith stories"),classicstory:L("經典故事","经典故事","Classic stories")}},
@@ -1216,12 +1307,83 @@ function renderLines(){
     ${LINES.map(l=>`<button type="button" data-linejump="${l.id}">${t(l.t)}</button>`).join("")}</div>
   ${zones}`;
 }
+
+/* ===== v3.9.0 三種模式：長者 / 兒童 / 一般・進階（Kenny 定大人細路長者都合用） ===== */
+const AUD={
+ gateT:L("邊個睇書？揀啱你嘅模式","谁看书？选适合你的模式","Who is reading? Pick your mode"),
+ gateP:L("一撳即切換，部機會記住。下次開返都係呢個模式，隨時可以改。","一按即切换，装置会记住。下次打开还是这个模式，随时可以改。","One tap to switch — this device remembers. Change any time."),
+ senior:L("長者模式","长者模式","Senior mode"),seniorD:L("特大字、大掣、少步驟，朗讀優先","特大字、大按钮、少步骤，朗读优先","Extra-large text, big buttons, fewer steps, read-aloud first"),
+ kids:L("兒童模式","儿童模式","Kids mode"),kidsD:L("大圖少字、按年齡分、家長陪讀","大图少字、按年龄分、家长陪读","Big pictures, few words, by age, read together"),
+ adult:L("一般／進階模式","一般／进阶模式","General / Advanced"),adultD:L("大人睇：功能齊全，分類搜尋齊","大人看：功能齐全，分类搜寻齐","For adults: full features, search and filters"),
+ now:L("使用中 ✓","使用中 ✓","In use ✓"),modeLabel:L("閱讀模式","阅读模式","Reading mode"),
+ sHeroT:L("慢慢嚟，大字慢慢睇","慢慢来，大字慢慢看","Take your time, read in large print"),
+ sHeroP:L("免費工具書一步步教日常科技，撳錯唔會整壞。唔想睇字，可以聽有聲書，或者撳朗讀掣聽我讀俾你聽。","免费工具书一步步教日常科技，按错不会弄坏。不想看字，可以听有声书，或按朗读按钮听我读给你听。","Free how-to books teach everyday tech step by step — tapping wrong won't break anything. Prefer listening? Try the audiobook or read-aloud."),
+ sRead:L("🔊 朗讀呢頁俾我聽","🔊 朗读这页给我听","🔊 Read this page aloud"),
+ sStop:L("⏹ 停止朗讀","⏹ 停止朗读","⏹ Stop reading"),
+ sTools:L("免費工具書","免费工具书","Free how-to books"),sToolsD:L("WhatsApp、防騙、八達通…大字一步步","WhatsApp、防骗、八达通…大字一步步","WhatsApp, anti-scam, Octopus… large print, step by step"),
+ sAudio:L("聽有聲書","听有声书","Listen to audiobook"),sAudioD:L("《包公案》廣東話故事，撳掣就播","《包公案》广东话故事，按按钮就播","Judge Bao stories in Cantonese — tap to play"),
+ sSearch:L("搵書","找书","Find a book"),sSearchD:L("打書名就搵到，唔使揀分類","打书名就找到，不用选分类","Type a title — no categories to pick"),
+ sPick:L("揀一本慢慢睇","选一本慢慢看","Pick one and read slowly"),
+ kHeroT:L("一齊睇故事書！","一起看故事书！","Let's read storybooks together!"),
+ kHeroP:L("大圖畫、少少字，慢慢睇，唔使急。睇完一本，你好叻！","大图画、少少字，慢慢看，不用急。看完一本，你很棒！","Big pictures and a few words. Take your time — finishing a book is wonderful!"),
+ kAge36:L("3–6 歲・圖畫故事","3–6 岁・图画故事","Ages 3–6 · Picture stories"),
+ kAge712:L("7–12 歲・經典故事（籌備中）","7–12 岁・经典故事（筹备中）","Ages 7–12 · Classic stories (in preparation)"),
+ kAge712D:L("伊索寓言、愛麗斯、安徒生童話製作中，完成先上架，唔使等得心急，先睇住上面嘅繪本啦。","伊索寓言、爱丽丝、安徒生童话制作中，完成才上架，不用等得心急，先看上面的绘本吧。","Aesop, Alice and Andersen are in production and appear when complete. Enjoy the picture books above meanwhile."),
+ kRead:L("📖 睇呢本","📖 看这本","📖 Read this"),
+ kParentT:L("👨‍👩‍👧 家長陪讀小提示","👨‍👩‍👧 家长陪读小提示","👨‍👩‍👧 For parents reading together"),
+ kParentP:L("陪小朋友一頁一頁慢慢翻，讀完可以問：「你最鍾意邊一頁？」唔使考佢、唔使趕，讚佢願意睇就夠。書入面有家長共讀頁，幫你同小朋友傾偈。","陪小朋友一页一页慢慢翻，读完可以问：「你最喜欢哪一页？」不用考他、不用赶，夸他愿意看就够。书里有家长共读页，帮你和小朋友聊天。","Turn pages slowly together. Afterwards ask: “Which page did you like best?” No quizzing, no rushing — praise the reading itself. Each book has a parent page to help you chat."),
+ kKind:L("慢慢睇，睇幾多都得，冇分數、冇排名。","慢慢看，看多少都可以，没有分数、没有排名。","Read slowly, as much as you like — no scores, no rankings.")};
+function at2(k){const v=AUD[k];return v?(v[lang]||v.zh):k}
+function setMode(m){mode=m;localStorage.setItem("sr-mode",m);renderAll();window.scrollTo({top:0});}
+function audGateHtml(){
+ const card=(m,ic,t,d)=>`<button class="aud-card" type="button" data-aud-mode="${m}" aria-pressed="${mode===m||(m==="general"&&mode==="advanced")}">
+   <span class="aud-ic" aria-hidden="true">${ic}</span><span><b>${at2(t)}</b><span>${at2(d)}</span></span>
+   ${(mode===m||(m==="general"&&mode==="advanced"))?`<span class="aud-now">${at2("now")}</span>`:""}</button>`;
+ return `<section class="aud-gate" aria-labelledby="audGateH"><p class="eyebrow">For Everyone</p>
+  <h2 id="audGateH">${at2("gateT")}</h2><p>${at2("gateP")}</p>
+  <div class="aud-grid">${card("senior","👴","senior","seniorD")}${card("kids","🧒","kids","kidsD")}${card("general","🧑","adult","adultD")}</div></section>`;
+}
+function seniorHomeHtml(){
+ const picks=["whatsapp","antiscam","octopus","iamsmart","zoom","photo"].map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
+ return `${audGateHtml()}
+ <div class="mode-hero senior-hero"><p class="eyebrow" style="color:#FBBF24">${at2("senior")}</p>
+  <h1 id="homeH">${at2("sHeroT")}</h1><p>${at2("sHeroP")}</p>
+  <div class="btn-row"><button class="btn amber" type="button" data-speak-home>${at2("sRead")}</button></div></div>
+ <div class="big-actions">
+  <button class="big-act" type="button" data-goto="free"><span class="ba-ic" aria-hidden="true">📚</span><span>${at2("sTools")}<small>${at2("sToolsD")}</small></span></button>
+  <button class="big-act" type="button" data-goto-audio><span class="ba-ic" aria-hidden="true">🎧</span><span>${at2("sAudio")}<small>${at2("sAudioD")}</small></span></button>
+  <button class="big-act" type="button" data-goto-search><span class="ba-ic" aria-hidden="true">🔍</span><span>${at2("sSearch")}<small>${at2("sSearchD")}</small></span></button>
+ </div>
+ <h2 class="sec">${at2("sPick")}</h2>
+ <div class="grid">${picks.map(b=>bookCard(b)).join("")}</div>`;
+}
+function kidsHomeHtml(){
+ const kids=BOOKS.filter(b=>b.status==="free"&&b.cats.includes("children"));
+ const older=BOOKS.filter(b=>["classic-aesop","classic-alice","classic-andersen"].includes(b.id));
+ const kidCard=b=>`<article class="kid-book">${coverHtml(b)}
+   <span class="kid-age">${esc(taxoName("age",bookMeta(b).age))}</span>
+   <h3>${esc(b.title[lang])}</h3>
+   <button class="btn amber" type="button" data-read-book="${b.id}">${at2("kRead")}</button></article>`;
+ return `${audGateHtml()}
+ <div class="mode-hero kids-hero"><p class="eyebrow" style="color:#FFF7ED">${at2("kids")}</p>
+  <img class="pw-kids" src="mascot/pagewise-children.webp" alt="${esc(t("mascotAlt"))}" width="150" height="120" loading="lazy">
+  <h1 id="homeH">${at2("kHeroT")}</h1><p>${at2("kHeroP")}</p><p><strong>${at2("kKind")}</strong></p></div>
+ <section class="age-band"><h2 class="sec">${at2("kAge36")}</h2>
+  <div class="kids-shelf">${kids.map(kidCard).join("")}</div></section>
+ <div class="parent-tip"><h2>${at2("kParentT")}</h2><p>${at2("kParentP")}</p></div>
+ <section class="age-band"><h2 class="sec">${at2("kAge712")}</h2><p class="sec-sub">${at2("kAge712D")}</p>
+  <div class="kids-shelf">${older.map(b=>`<article class="kid-book">${coverHtml(b)}
+    <span class="kid-age">${esc(taxoName("age",bookMeta(b).age))}</span><h3>${esc(b.title[lang])}</h3>
+    <span class="badge prep">${badgeName(b)}</span></article>`).join("")}</div></section>`;
+}
 function renderHome(){
+  if(mode==="senior"){$("#page-home").innerHTML=seniorHomeHtml();initReveal();return;}
+  if(mode==="kids"){$("#page-home").innerHTML=kidsHomeHtml();initReveal();return;}
   const featured=BOOKS.filter(b=>b.status==="preview");
   const freeBooks=BOOKS.filter(b=>b.status==="free");
   const weekNo=Math.floor(Date.now()/(7*24*3600*1000));
   const weekly=freeBooks.length?freeBooks[weekNo%freeBooks.length]:BOOKS[0];
-  $("#page-home").innerHTML=`
+  $("#page-home").innerHTML=`${audGateHtml()}
   <div class="hero">
     <div class="hero-main">
       <div class="hero-top">
@@ -1586,7 +1748,7 @@ function comicHtml(){
   <button class="tool-btn" data-comic="next" ${comicState.panel>=COMIC.length-1?"disabled":""}>${rt("nextPanel")} →</button>
  </div>
  <div class="comic-wrap" style="transform:scale(${comicState.zoom});margin-bottom:${(comicState.zoom-1)*220}px"><div class="comic-grid">${panels}</div></div></div>`;}
-/* ===== v3.8.0 專業分頁閱讀器（借模式，原創設計） ===== */
+/* ===== v3.9.0 專業分頁閱讀器（借模式，原創設計） ===== */
 const PSTR={
 zh:{close:"關閉閱讀器",toc:"目錄",settings:"字體與背景",search:"書內搜尋",searchPh:"輸入關鍵字搜尋全書…",noResults:"搵唔到相關內容",position:"位置",pageOf:"第 {a} 頁／共 {b} 頁",chapterPage:"本章第 {a} 頁／共 {b} 頁",prevPage:"上一頁",nextPage:"下一頁",preview:"線上試讀簡介",previewNote:"全書喺專業分頁閱讀器免費線上閱讀。",hint:"撳左右邊或左右撥翻頁",bookmarks:"書籤",endBook:"全書完（示範）"},
 cn:{close:"关闭阅读器",toc:"目录",settings:"字体与背景",search:"书内搜寻",searchPh:"输入关键字搜寻全书…",noResults:"找不到相关内容",position:"位置",pageOf:"第 {a} 页／共 {b} 页",chapterPage:"本章第 {a} 页／共 {b} 页",prevPage:"上一页",nextPage:"下一页",preview:"线上试读简介",previewNote:"全书在专业分页阅读器免费线上阅读。",hint:"按左右边或左右拨翻页",bookmarks:"书签",endBook:"全书完（示范）"},
@@ -1909,7 +2071,7 @@ const AUDIO_BOOK={id:"baogong",chapters:[
  {n:1,src:"audio/baogong/ch01.mp3",dur:"21:21",title:{zh:"割牛舌的人",cn:"割牛舌的人",en:"The Man Who Cut the Ox's Tongue"}},
  {n:2,src:"audio/baogong/ch02.mp3",dur:"24:34",title:{zh:"烏盆裡的聲音",cn:"乌盆里的声音",en:"The Voice in the Clay Basin"}},
  {n:3,src:"audio/baogong/ch03.mp3",dur:"23:13",title:{zh:"雙釘之謎",cn:"双钉之谜",en:"The Mystery of the Two Nails"}}]};
-/* v3.8.0 global audio engine: one element, shared by audio zone + ebook reader.
+/* v3.9.0 global audio engine: one element, shared by audio zone + ebook reader.
    Speed, sleep timer, MediaSession (background/lock-screen), auto next chapter.
    Progress + speed only on this device. No download button anywhere. */
 let srAu=null;
@@ -2138,11 +2300,15 @@ function renderAll(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
   $("#langSel").value=lang;
   $("#logoImg").alt=t("logoAlt");
-  const mb=$("#modeBtn");
-  mb.textContent=mode==="advanced"?t("modeAdvanced"):t("modeGeneral");
-  mb.setAttribute("aria-pressed",mode==="advanced");
-  mb.setAttribute("aria-label",mode==="advanced"?t("modeToGeneral"):t("modeToAdvanced"));
+  const ms=$("#modeSel");
+  ms.innerHTML=[["senior","👴 "+at2("senior")],["kids","🧒 "+at2("kids")],
+    ["general","🧑 "+t("modeGeneral")],["advanced","🧑 "+t("modeAdvanced")]]
+    .map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  ms.value=mode;ms.setAttribute("aria-label",at2("modeLabel"));
+  const ml=$("#modeLabel");if(ml)ml.textContent=at2("modeLabel");
   document.body.classList.toggle("advanced",mode==="advanced");
+  document.body.classList.toggle("mode-senior",mode==="senior");
+  document.body.classList.toggle("mode-kids",mode==="kids");
   applyTheme();
   renderHome();renderLibrary();renderFree();renderLines();renderLinks();renderReader();
   $("#siteFooter").innerHTML=`<div class="footer-in"><img src="mascot/pagewise-logo-on-dark.svg" alt="${esc(t("logoAlt"))}" width="62" height="62"><p>${esc(t("footer"))}</p></div>`;
@@ -2150,7 +2316,7 @@ function renderAll(){
   initReveal();
 }
 function showTab(name,focus=true){
-  tab=name;
+  tab=name;document.body.dataset.tab=name;
   try{history.replaceState(null,"","#/"+name);}catch(e){}
   document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id==="page-"+name));
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===name));
@@ -2195,6 +2361,16 @@ document.addEventListener("click",e=>{
   if(inst){if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>deferredInstall=null);}
    else inst.scrollIntoView({block:"center"});return;}
   const tabBtn=e.target.closest("nav.tabs button"); if(tabBtn){showTab(tabBtn.dataset.tab);return;}
+  const am=e.target.closest("[data-aud-mode]"); if(am){setMode(am.dataset.audMode);return;}
+  if(e.target.closest("[data-goto-audio]")){showTab("reader",false);
+    setTimeout(()=>{const z=document.querySelector("#audioZone");if(z)z.scrollIntoView({behavior:reduceMotion?"auto":"smooth"})},60);return;}
+  if(e.target.closest("[data-goto-search]")){showTab("library",false);window.scrollTo({top:0});
+    const b=$("#libSearch");if(b)b.focus();return;}
+  const sph=e.target.closest("[data-speak-home]");
+  if(sph){if(window.speechSynthesis){if(speechSynthesis.speaking){speechSynthesis.cancel();sph.textContent=at2("sRead");}
+    else{const u=new SpeechSynthesisUtterance(at2("sHeroT")+"。"+at2("sHeroP"));
+      u.lang=lang==="cn"?"zh-CN":lang==="en"?"en-US":"zh-HK";u.rate=.92;
+      u.onend=()=>{sph.textContent=at2("sRead")};sph.textContent=at2("sStop");speechSynthesis.speak(u);}}return;}
   const go=e.target.closest("[data-goto]"); if(go){showTab(go.dataset.goto);return;}
   const rb=e.target.closest("[data-read-book]"); if(rb){closeDlg();openPro("book",rb.dataset.readBook);return;}
   const cat=e.target.closest("[data-cat]"); if(cat){facets={line:null,genre:null,age:null,format:null,series:null,state:null,langs:null};facets.genre="techteach";renderLibrary();showTab("library");return;}
@@ -2246,7 +2422,7 @@ document.querySelector("nav.tabs").addEventListener("keydown",e=>{
 });
 $("#logoHome").addEventListener("click",e=>{e.preventDefault();showTab("home");});
 $("#langSel").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("sr-lang",lang);renderAll();});
-$("#modeBtn").addEventListener("click",()=>{mode=mode==="advanced"?"general":"advanced";localStorage.setItem("sr-mode",mode);renderAll();});
+$("#modeSel").addEventListener("change",e=>setMode(e.target.value));
 $("#themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("sr-theme",theme);applyTheme();});
 if(window.matchMedia){
   const mq=matchMedia("(prefers-color-scheme: dark)");
