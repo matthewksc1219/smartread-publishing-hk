@@ -483,6 +483,21 @@ main{padding-bottom:7rem}
 .shelf-block{margin-top:1.4rem}
 @media(max-width:600px){.facet-group{flex-direction:column;gap:.2rem}.facet-group>span{padding-top:0}}
 
+/* v3.7.0 audiobook zone */
+.audio-hero{background:linear-gradient(135deg,#123C33,#0F766E);color:#FFF8E6;border-radius:22px;padding:1.2rem;margin:1rem 0}
+.audio-hero h2{color:#fff;margin:.2rem 0}.audio-hero p{color:#EDE3C8}
+.audio-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:.8rem 0}
+.audio-ch{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;font:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:.9rem 1rem;min-height:64px;cursor:pointer;color:var(--ink)}
+.audio-ch[aria-current="true"]{border-color:var(--amber2);background:#FFF6DE}
+html.dark .audio-ch[aria-current="true"]{background:#2A3F34}
+.audio-ch .play-ic{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.3rem}
+.audio-ch b{display:block;font-size:1.05rem}.audio-ch small{color:var(--muted)}
+.audio-player{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));background:var(--card);border:2px solid var(--amber2);border-radius:18px;padding:1rem;box-shadow:0 8px 28px rgba(18,60,51,.22);z-index:30}
+@media(min-width:1024px){.audio-player{bottom:1rem}}
+.audio-controls{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.audio-big{flex:0 0 68px;width:68px;height:68px;border-radius:50%;border:0;background:var(--amber2);color:#fff;font-size:1.7rem;cursor:pointer}
+.audio-seek{flex:1;min-width:140px;height:36px;accent-color:#D97706}
+.audio-time{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 /* v3.6.0 filter toolbar + image-page reader */
 .filterbar{position:sticky;top:var(--header-h);z-index:25;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:.6rem .7rem;margin:.6rem 0;box-shadow:0 6px 18px rgba(18,60,51,.08)}
 .filterbar .search-row{position:static;padding:0}
@@ -647,7 +662,7 @@ main{padding-bottom:7rem}
 </div>
 </details>
 </section>
-<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.6.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
+<footer id="siteFooter"><div class="footer-in"><p>智閱出版 SmartRead Publishing v3.7.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。</p></div></footer>
 <div class="fab" role="group" aria-label="Quick actions">
   <button type="button" class="fab-top" id="fabTop">↑ <span data-i18n="fabTop">返頂</span></button>
   <button type="button" id="fabSearch">⌕ <span data-i18n="fabSearch">搜尋</span></button>
@@ -701,7 +716,7 @@ link1t:"老友記數碼學堂",link1p:"長者免費數碼課程，14 個軟件�
 link2t:"AI 電視網絡 HK",link2p:"新聞台同科技台網站，節目重溫、溫習筆記，智閱專區入口喺資訊科技區。",
 link3t:"學 AI・用科技 HK（YouTube）",link3p:"科技台頻道：公開考試溫習精讀班、平台一步步教學，同智閱考試書互相配合。",
 visit:"前往網站",ownProject:"自家項目",
-footer:"智閱出版 SmartRead Publishing v3.6.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
+footer:"智閱出版 SmartRead Publishing v3.7.0・一本一世界，慢慢讀，讀得明。全站冇廣告、冇追蹤；免費線上閱讀唔使登入。考試及科技教學書為非官方出版，商標及產品名稱屬其持有人所有。",
 metaPages:"頁數",metaFormat:"格式",metaStatus:"狀態",metaCats:"分類",
 facadePrep:"門面書籌備中",facadeReady:"門面書已上架",browseCat:"睇呢類書",themeDark:"深色",themeLight:"淺色",themeToDark:"切換深色模式",themeToLight:"切換淺色模式",weekly:"本週主打",mascotCaption:"智頁 Pagewise 陪你慢慢讀",mascotRecommend:"智頁推介",mascotRecommendSub:"六類門面書全部免費線上閱讀",shelfTitle:"免費書架",shelfHint:"橫向滑動睇更多 →",searchBtn:"搜尋",mascotAlt:"智閱出版吉祥物智頁 Pagewise",logoAlt:"智頁 Pagewise 標誌",freeSix:"六類門面",classicTitle:"免費經典專區",classicSub:"公用領域經典，改寫籌備中：全本完成先公開，唔逐章、唔上樣章，每週公開一本；完成後全書免費線上閱讀、唔收款，試閱即全書免費。首批經典（同免費工具書分開計），書尾會宣傳智閱收費書（考試精讀同專業教學書）同故事台。",classicPrepBadge:"籌備中・完成後免費線上閱讀",classicEyebrow:"Free Classics",fabTop:"返頂",fabSearch:"搜尋書庫",fabBig:"大字",share:"複製分享連結",copied:"已複製連結",moreFilters:"更多分類篩選",lineBooks:"呢條線嘅書",modeGeneralFull:"一般模式",staticIndex:"書目索引（文字版・共 35 項）",staticIndexIntro:"智閱出版完整書目文字索引：10 本免費工具書、6 本兒童免費繪本、2 項免費試閱、6 項即將推出・收費書（考試精讀同專業教學書，未定價、未收款）、11 項籌備中（完成後免費，含免費經典 8 本）。除考試精讀同專業教學書收費外，其餘免費；冇廣告，線上閱讀唔使登入。",staticGroupFree:"免費線上閱讀（16 本）",staticGroupPreview:"免費試閱（2 項）",staticGroupSoon:"即將推出・收費書（6 項，未定價、未收款）",staticGroupPrep:"籌備中・完成後免費（11 項，含免費經典 8 本）"},
 cn:{skip:"跳到主要内容",brand:"智阅出版",langLabel:"语言",tabHome:"首页",tabLibrary:"书库",tabFree:"免费小书",tabLines:"四条线",tabLinks:"互连",tabReader:"阅读",
@@ -748,7 +763,7 @@ link1t:"老友记数码学堂",link1p:"长者免费数码课程，14 个软件�
 link2t:"AI 电视网络 HK",link2p:"新闻台和科技台网站，节目重温、温习笔记，智阅专区入口在资讯科技区。",
 link3t:"学 AI・用科技 HK（YouTube）",link3p:"科技台频道：公开考试温习精读班、平台一步步教学，和智阅考试书互相配合。",
 visit:"前往网站",ownProject:"自家项目",
-footer:"智阅出版 SmartRead Publishing v3.6.0・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费线上阅读不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
+footer:"智阅出版 SmartRead Publishing v3.7.0・一本一世界，慢慢读，读得明。全站没有广告、没有追踪；免费线上阅读不用登录。考试及科技教学书为非官方出版，商标及产品名称属其持有人所有。",
 metaPages:"页数",metaFormat:"格式",metaStatus:"状态",metaCats:"分类",
 facadePrep:"门面书筹备中",facadeReady:"门面书已上架",browseCat:"看这类书",themeDark:"深色",themeLight:"浅色",themeToDark:"切换深色模式",themeToLight:"切换浅色模式",weekly:"本周主打",mascotCaption:"智页 Pagewise 陪你慢慢读",mascotRecommend:"智页推介",mascotRecommendSub:"六类门面书全部免费线上阅读",shelfTitle:"免费书架",shelfHint:"横向滑动看更多 →",searchBtn:"搜寻",mascotAlt:"智阅出版吉祥物智页 Pagewise",logoAlt:"智页 Pagewise 标志",freeSix:"六类门面",classicTitle:"免费经典专区",classicSub:"公用领域经典，改写筹备中：全本完成才公开，不逐章、不上样章，每周公开一本；完成后全书免费线上阅读、不收款，试阅即全书免费。首批经典（与免费工具书分开计），书尾会宣传智阅收费书（考试精读和专业教学书）和故事台。",classicPrepBadge:"筹备中・完成后免费线上阅读",classicEyebrow:"Free Classics",fabTop:"回顶",fabSearch:"搜寻书库",fabBig:"大字",share:"复制分享连结",copied:"已复制连结",moreFilters:"更多分类筛选",lineBooks:"这条线的书",modeGeneralFull:"一般模式",staticIndex:"书目索引（文字版・共 35 项）",staticIndexIntro:"智阅出版完整书目文字索引：10 本免费工具书、6 本儿童免费绘本、2 项免费试阅、6 项即将推出・收费书（考试精读和专业教学书，未定价、未收款）、11 项筹备中（完成后免费，含免费经典 8 本）。除考试精读和专业教学书收费外，其余免费；没有广告，线上阅读不用登录。",staticGroupFree:"免费线上阅读（16 本）",staticGroupPreview:"免费试阅（2 项）",staticGroupSoon:"即将推出・收费书（6 项，未定价、未收款）",staticGroupPrep:"筹备中・完成后免费（11 项，含免费经典 8 本）"},
 en:{skip:"Skip to main content",brand:"SmartRead",langLabel:"Language",tabHome:"Home",tabLibrary:"Library",tabFree:"Free Books",tabLines:"Four Lines",tabLinks:"Links",tabReader:"Read",
@@ -795,7 +810,7 @@ link1t:"Senior Digital Academy",link1p:"Free digital courses for seniors: 14 app
 link2t:"AI TV Network HK",link2p:"News and tech channel website: programme catch-up, study notes, and the SmartRead section under Info Tech.",
 link3t:"Learn AI・Use Tech HK (YouTube)",link3p:"Tech channel: exam study series and step-by-step platform tutorials that pair with SmartRead exam books.",
 visit:"Visit site",ownProject:"Our project",
-footer:"SmartRead Publishing v3.6.0 — one book, one world. No ads, no tracking; free online readings need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
+footer:"SmartRead Publishing v3.7.0 — one book, one world. No ads, no tracking; free online readings need no sign-in. Exam and tech how-to books are unofficial publications; trademarks and product names belong to their owners.",
 metaPages:"Pages",metaFormat:"Format",metaStatus:"Status",metaCats:"Categories",
 facadePrep:"Showcase book in preparation",facadeReady:"Showcase book available",browseCat:"Browse this category",themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark mode",themeToLight:"Switch to light mode",weekly:"Book of the week",mascotCaption:"Pagewise reads slowly with you",mascotRecommend:"Pagewise picks",mascotRecommendSub:"All six showcase books are free",shelfTitle:"Free bookshelf",shelfHint:"Scroll sideways for more →",searchBtn:"Search",mascotAlt:"SmartRead mascot Pagewise",logoAlt:"Pagewise logo",freeSix:"Six Categories",classicTitle:"Free Classics Zone",classicSub:"Public-domain classics being retold: each book is published only when the full book is complete — one new book each week, no chapter-by-chapter release, no sample chapters. Once complete, the whole book is free to read online with no payment; the preview is the full book. First batch counted separately from the free how-to booklets; each book ends with a note about SmartRead paid books (exam study and professional how-to) and the story channel.",classicPrepBadge:"In preparation — free online reading when complete",classicEyebrow:"Free Classics",fabTop:"Top",fabSearch:"Search",fabBig:"Large text",share:"Copy share link",copied:"Link copied",moreFilters:"More filters",lineBooks:"Books in this line",modeGeneralFull:"Simple mode",staticIndex:"Catalogue index (text version — 35 items)",staticIndexIntro:"SmartRead Publishing full catalogue in text form: 10 free how-to booklets, 6 free children’s picture books, 2 free previews, 6 coming-soon paid books (exam study and professional how-to; not priced or sold yet) and 11 in preparation (free when complete, including 8 Free Classics). Only exam study and professional how-to books are paid; everything else is free. No ads, no sign-in to read online.",staticGroupFree:"Free online reading (16 books)",staticGroupPreview:"Free previews (2 items)",staticGroupSoon:"Coming soon — paid books (6 items, not priced or sold yet)",staticGroupPrep:"In preparation — free when complete (11 items, incl. 8 Free Classics)"}};
 const FREECATS=[
@@ -1011,7 +1026,7 @@ function coverHtml(b){
     <span class="ct">${esc(b.title[lang])}</span><span class="cc">${esc(cat)}</span></div>`;
 }
 
-/* ===== v3.6.0 分類架構＋只線上閱讀（Kenny 定案：只線上閱讀） ===== */
+/* ===== v3.7.0 分類架構＋只線上閱讀（Kenny 定案：只線上閱讀） ===== */
 const TAXO={
  line:{label:L("主線","主线","Line"),opts:{novel:L("原創小說","原创小说","Original fiction"),classic:L("公版經典","公版经典","Public-domain classics"),children:L("兒童","儿童","Children"),youth:L("青少年","青少年","Youth"),christian:L("基督教","基督教","Christian"),examtech:L("考試科技","考试科技","Exams & tech"),tools:L("免費工具書","免费工具书","Free how-to")}},
  genre:{label:L("類型","类型","Genre"),opts:{xuanhuan:L("玄幻修仙","玄幻修仙","Fantasy / cultivation"),urban:L("都市言情","都市言情","Urban romance"),mystery:L("懸疑","悬疑","Mystery"),history:L("歷史","历史","History"),scifi:L("科幻","科幻","Sci-fi"),family:L("家庭","家庭","Family"),campus:L("校園","校园","Campus"),parentchild:L("親子故事","亲子故事","Parent-child stories"),habits:L("好習慣","好习惯","Good habits"),life:L("生活技能","生活技能","Life skills"),techteach:L("科技教學","科技教学","Tech how-to"),exam:L("考試精讀","考试精读","Exam study"),faith:L("信仰故事","信仰故事","Faith stories"),classicstory:L("經典故事","经典故事","Classic stories")}},
@@ -1301,7 +1316,7 @@ zones:{all:"全部",children:"兒童",youth:"青少年",classics:"公版經典",
 myShelf:"我嘅書架",myShelfSub:"收藏、書籤同閱讀進度只存喺呢部裝置，冇雲端同步、唔使登入。",emptyShelf:"未有收藏。喺書籍詳情撳「收藏」就會出現喺度。",
 continueRead:"繼續閱讀",fav:"收藏",favOn:"已收藏 ★",demoNovel:"示範小說《晨光書店的信》",demoNovelSub:"原創示範短篇・共 3 章・清楚標示示範，用嚟試閱讀器：繁簡同步、大字、行距、深淺色、進度記憶。",
 demoComic:"示範漫畫《智頁的一天》",demoComicSub:"原創示範頁・一頁 6 格・逐頁／逐格模式、縮放、對白大字清晰。正式漫畫完成先上架。",
-openReader:"開始閱讀",openComic:"睇漫畫",audio:"有聲書",audioPrep:"有聲書籌備中，完成後喺度播放。示範小說可用裝置語音朗讀。",
+openReader:"開始閱讀",openComic:"睇漫畫",audio:"有聲書",audioPrep:"有聲書籌備中，完成後喺度播放。示範小說可用裝置語音朗讀。",audioTitle:"🎧 有聲書專區",audioSub:"免費線上收聽，唔使登入。進度只存你部裝置。",audioBook:"包公案・明鏡新編",audioBookSub:"廣東話人物分聲・原創配樂・AI 聲線（咬字待耳驗）。第 1–3 章已上架，第 4–6 章製作中，後續章節等批准先上，唔係全本。",audioPlay:"播放",audioPause:"暫停",audioChapter:"第 {n} 章",audioContinue:"繼續收聽",audioProgressNote:"進度只存裝置，唔上傳。",audioNoDownload:"只可線上收聽。",
 tv:"電視連續劇／節目",tvPrep:"未有對應節目連結，有真連結先出掣，唔放假連結。",early:"免費閱讀",earlyPrep:"全部章節免費開放，唔鎖章、唔收款、唔使登入。",
 toc:"章節目錄",tocFree:"全書喺專業分頁閱讀器免費線上閱讀，逐頁翻；唔逐章拆售。",tocPrep:"全本完成後免費，唔逐章、唔上樣章。",
 chapter:"第 {n} 章",prev:"上一章",next:"下一章",bookmark:"加書籤",bookmarked:"已加書籤 ★",readAloud:"語音朗讀",stopRead:"停止朗讀",
@@ -1313,7 +1328,7 @@ zones:{all:"全部",children:"儿童",youth:"青少年",classics:"公版经典",
 myShelf:"我的书架",myShelfSub:"收藏、书签和阅读进度只存在这部装置，没有云端同步、不用登录。",emptyShelf:"未有收藏。在书籍详情按「收藏」就会出现在这里。",
 continueRead:"继续阅读",fav:"收藏",favOn:"已收藏 ★",demoNovel:"示范小说《晨光书店的信》",demoNovelSub:"原创示范短篇・共 3 章・清楚标示示范，用来试阅读器：繁简同步、大字、行距、深浅色、进度记忆。",
 demoComic:"示范漫画《智页的一天》",demoComicSub:"原创示范页・一页 6 格・逐页／逐格模式、缩放、对白大字清晰。正式漫画完成才上架。",
-openReader:"开始阅读",openComic:"看漫画",audio:"有声书",audioPrep:"有声书筹备中，完成后在这里播放。示范小说可用装置语音朗读。",
+openReader:"开始阅读",openComic:"看漫画",audio:"有声书",audioPrep:"有声书筹备中，完成后在这里播放。示范小说可用装置语音朗读。",audioTitle:"🎧 有声书专区",audioSub:"免费在线收听，不用登录。进度只存你的装置。",audioBook:"包公案・明镜新编",audioBookSub:"广东话人物分声・原创配乐・AI 声线（咬字待耳验）。第 1–3 章已上架，第 4–6 章制作中，后续章节等批准才上，不是全本。",audioPlay:"播放",audioPause:"暂停",audioChapter:"第 {n} 章",audioContinue:"继续收听",audioProgressNote:"进度只存装置，不上传。",audioNoDownload:"只可在线收听。",
 tv:"电视连续剧／节目",tvPrep:"未有对应节目连结，有真连结才出按钮，不放假连结。",early:"免费阅读",earlyPrep:"全部章节免费开放，不锁章、不收款、不用登录。",
 toc:"章节目录",tocFree:"全书在专业分页阅读器免费线上阅读，逐页翻；不逐章拆售。",tocPrep:"全本完成后免费，不逐章、不上样章。",
 chapter:"第 {n} 章",prev:"上一章",next:"下一章",bookmark:"加书签",bookmarked:"已加书签 ★",readAloud:"语音朗读",stopRead:"停止朗读",
@@ -1325,7 +1340,7 @@ zones:{all:"All",children:"Children",youth:"Youth",classics:"Classics",novel:"Or
 myShelf:"My Bookshelf",myShelfSub:"Favourites, bookmarks and progress stay on this device only — no cloud sync, no sign-in.",emptyShelf:"No favourites yet. Tap Favourite in a book's details and it will appear here.",
 continueRead:"Continue reading",fav:"Favourite",favOn:"Favourited ★",demoNovel:"Demo novel: A Letter at Morning-Light Bookshop",demoNovelSub:"Original demo short story, 3 chapters, clearly labelled as a demo to try the reader: Traditional/Simplified sync, large text, line spacing, themes, progress memory.",
 demoComic:"Demo comic: A Day with Pagewise",demoComicSub:"Original demo page, 6 panels, page/panel modes, zoom, clear large dialogue. Real comics appear when complete.",
-openReader:"Start reading",openComic:"Read comic",audio:"Audiobook",audioPrep:"Audiobooks in preparation — they will play here when ready. The demo novel can be read aloud by your device.",
+openReader:"Start reading",openComic:"Read comic",audio:"Audiobook",audioPrep:"Audiobooks in preparation — they will play here when ready. The demo novel can be read aloud by your device.",audioTitle:"🎧 Audiobooks",audioSub:"Free online listening, no sign-in. Progress stays on your device.",audioBook:"Bao Gong Cases — Mirror of Justice (New Edition)",audioBookSub:"Cantonese character voices, original music, AI voices (pronunciation pending ear-check). Chapters 1–3 available; chapters 4–6 in production. Not the full book yet.",audioPlay:"Play",audioPause:"Pause",audioChapter:"Chapter {n}",audioContinue:"Continue listening",audioProgressNote:"Progress stays on your device only.",audioNoDownload:"Online listening only.",
 tv:"TV series / programmes",tvPrep:"No matching programme link yet — buttons appear only with real links.",early:"Free reading",earlyPrep:"All chapters free and open — no locked chapters, no payment, no sign-in.",
 toc:"Contents",tocFree:"Read the full book free in the paginated reader, page by page. Not sold chapter by chapter.",tocPrep:"Free when the full book is complete — no chapter-by-chapter release, no sample chapters.",
 chapter:"Chapter {n}",prev:"Previous chapter",next:"Next chapter",bookmark:"Bookmark",bookmarked:"Bookmarked ★",readAloud:"Read aloud",stopRead:"Stop reading",
@@ -1434,7 +1449,7 @@ function comicHtml(){
   <button class="tool-btn" data-comic="next" ${comicState.panel>=COMIC.length-1?"disabled":""}>${rt("nextPanel")} →</button>
  </div>
  <div class="comic-wrap" style="transform:scale(${comicState.zoom});margin-bottom:${(comicState.zoom-1)*220}px"><div class="comic-grid">${panels}</div></div></div>`;}
-/* ===== v3.6.0 專業分頁閱讀器（借模式，原創設計） ===== */
+/* ===== v3.7.0 專業分頁閱讀器（借模式，原創設計） ===== */
 const PSTR={
 zh:{close:"關閉閱讀器",toc:"目錄",settings:"字體與背景",search:"書內搜尋",searchPh:"輸入關鍵字搜尋全書…",noResults:"搵唔到相關內容",position:"位置",pageOf:"第 {a} 頁／共 {b} 頁",chapterPage:"本章第 {a} 頁／共 {b} 頁",prevPage:"上一頁",nextPage:"下一頁",preview:"線上試讀簡介",previewNote:"全書喺專業分頁閱讀器免費線上閱讀。",hint:"撳左右邊或左右撥翻頁",bookmarks:"書籤",endBook:"全書完（示範）"},
 cn:{close:"关闭阅读器",toc:"目录",settings:"字体与背景",search:"书内搜寻",searchPh:"输入关键字搜寻全书…",noResults:"找不到相关内容",position:"位置",pageOf:"第 {a} 页／共 {b} 页",chapterPage:"本章第 {a} 页／共 {b} 页",prevPage:"上一页",nextPage:"下一页",preview:"线上试读简介",previewNote:"全书在专业分页阅读器免费线上阅读。",hint:"按左右边或左右拨翻页",bookmarks:"书签",endBook:"全书完（示范）"},
@@ -1650,6 +1665,47 @@ let proResizeT=null;
 window.addEventListener("resize",()=>{if(!pro)return;clearTimeout(proResizeT);
  proResizeT=setTimeout(()=>{if(isSpread())pro.page-=pro.page%2;renderPro();},180);});
 
+const AUDIO_BOOK={id:"baogong",chapters:[
+ {n:1,src:"audio/baogong/ch01.mp3",dur:"21:21",title:{zh:"割牛舌的人",cn:"割牛舌的人",en:"The Man Who Cut the Ox's Tongue"}},
+ {n:2,src:"audio/baogong/ch02.mp3",dur:"24:34",title:{zh:"烏盆裡的聲音",cn:"乌盆里的声音",en:"The Voice in the Clay Basin"}},
+ {n:3,src:"audio/baogong/ch03.mp3",dur:"23:13",title:{zh:"雙釘之謎",cn:"双钉之谜",en:"The Mystery of the Two Nails"}}]};
+let audioState={ch:0,playing:false};
+function audioSaved(){try{return JSON.parse(localStorage.getItem("sr-audio-baogong")||"null")}catch(e){return null}}
+function fmtTime(sec){if(!isFinite(sec)||sec<0)sec=0;const m=Math.floor(sec/60),x=Math.floor(sec%60);return m+":"+(x<10?"0":"")+x}
+function audioHtml(){
+ const saved=audioSaved();
+ return `<section id="audioZone" aria-label="${esc(rt("audioTitle"))}"><div class="audio-hero"><p class="eyebrow">SmartRead Audio</p><h2>${rt("audioTitle")}</h2><p>${rt("audioSub")}</p></div>
+ <div class="audio-card"><h3 style="margin:.2rem 0;color:var(--heading)">${rt("audioBook")}</h3><p>${rt("audioBookSub")}</p>
+ <p><span class="badge free">${rt("audioNoDownload")}</span> <span class="badge preview">${rt("audioProgressNote")}</span></p>
+ <div style="display:grid;gap:.6rem">${AUDIO_BOOK.chapters.map((c,i)=>`<button class="audio-ch" type="button" data-audio-ch="${i}" aria-current="${audioState.ch===i}"><span class="play-ic" aria-hidden="true">${audioState.ch===i&&audioState.playing?"⏸":"▶"}</span><span><b>${rt("audioChapter").replace("{n}",c.n)}・${esc(c.title[lang]||c.title.zh)}</b><small>${c.dur}${saved&&saved.ch===i&&saved.t>5?"・"+rt("audioContinue")+" "+fmtTime(saved.t):""}</small></span></button>`).join("")}</div>
+ <div class="audio-player" style="margin-top:1rem"><div class="audio-controls">
+ <button class="audio-big" type="button" id="audioToggle" aria-label="${audioState.playing?rt("audioPause"):rt("audioPlay")}">${audioState.playing?"⏸":"▶"}</button>
+ <span class="audio-time" id="audioCur">0:00</span>
+ <input class="audio-seek" id="audioSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+ <span class="audio-time" id="audioDur">${AUDIO_BOOK.chapters[audioState.ch].dur}</span></div>
+ <p style="margin:.5rem 0 0"><b id="audioNow">${rt("audioChapter").replace("{n}",AUDIO_BOOK.chapters[audioState.ch].n)}・${esc(AUDIO_BOOK.chapters[audioState.ch].title[lang]||AUDIO_BOOK.chapters[audioState.ch].title.zh)}</b></p>
+ <audio id="audioEl" preload="metadata" src="${AUDIO_BOOK.chapters[audioState.ch].src}"></audio></div></div></section>`;
+}
+function bindAudio(el){
+ const au=el.querySelector("#audioEl"); if(!au)return;
+ const seek=el.querySelector("#audioSeek"),cur=el.querySelector("#audioCur"),dur=el.querySelector("#audioDur"),tog=el.querySelector("#audioToggle");
+ const saved=audioSaved();
+ if(saved&&saved.ch===audioState.ch&&saved.t>5){au.addEventListener("loadedmetadata",()=>{try{au.currentTime=saved.t}catch(e){}},{once:true});}
+ function sync(){audioState.playing=!au.paused;if(tog){tog.textContent=au.paused?"▶":"⏸";tog.setAttribute("aria-label",au.paused?rt("audioPlay"):rt("audioPause"));}
+  el.querySelectorAll("[data-audio-ch]").forEach((b,i)=>{b.setAttribute("aria-current",String(i===audioState.ch));const ic=b.querySelector(".play-ic");if(ic)ic.textContent=(i===audioState.ch&&!au.paused)?"⏸":"▶";});}
+ au.addEventListener("play",sync);au.addEventListener("pause",sync);
+ au.addEventListener("loadedmetadata",()=>{if(dur)dur.textContent=fmtTime(au.duration);});
+ au.addEventListener("timeupdate",()=>{if(cur)cur.textContent=fmtTime(au.currentTime);if(seek&&au.duration)seek.value=Math.round(au.currentTime/au.duration*1000);
+  try{localStorage.setItem("sr-audio-baogong",JSON.stringify({ch:audioState.ch,t:Math.floor(au.currentTime)}))}catch(e){}});
+ au.addEventListener("ended",()=>{if(audioState.ch<AUDIO_BOOK.chapters.length-1){audioState.ch++;renderReader();setTimeout(()=>{const a=document.querySelector("#audioEl");if(a)a.play().catch(()=>{});const z=document.querySelector("#audioZone");if(z)z.scrollIntoView({behavior:"smooth"})},60);}});
+ if(seek)seek.addEventListener("input",()=>{if(au.duration)au.currentTime=seek.value/1000*au.duration;});
+ if(tog)tog.addEventListener("click",()=>{if(au.paused)au.play().catch(()=>{});else au.pause();});
+ el.querySelectorAll("[data-audio-ch]").forEach(b=>b.addEventListener("click",()=>{
+   const i=+b.dataset.audioCh;
+   if(i===audioState.ch){if(au.paused)au.play().catch(()=>{});else au.pause();return;}
+   audioState.ch=i;renderReader();setTimeout(()=>{const a=document.querySelector("#audioEl");if(a)a.play().catch(()=>{});const z=document.querySelector("#audioZone");if(z)z.scrollIntoView({behavior:"smooth"})},60);
+ }));
+}
 function renderReader(){
  const el=$("#page-reader"); if(!el)return;
  const zones=["all","children","youth","classics","novel","tech"];
@@ -1662,14 +1718,14 @@ function renderReader(){
  <h2 class="sec">${rt("myShelf")}</h2><p class="sec-sub">${rt("myShelfSub")}</p>
  ${prog?`<p><button class="btn amber" type="button" data-reader-open="novel">${rt("continueRead")}：${esc(DEMO.title[lang]||DEMO.title.zh)}・${rt("chapter").replace("{n}",prog.ch+1)}</button></p>`:""}
  ${favBooks.length||isFav("demo-novel")?`<div class="reader-grid">${isFav("demo-novel")?`<div class="reader-card"><span class="badge preview">${rt("demoTag")}</span><h3>${rt("demoNovel")}</h3><button class="btn" type="button" data-reader-open="novel">${rt("openReader")}</button></div>`:""}${favBooks.map(b=>bookCard(b)).join("")}</div>`:`<p class="shelf-note">${rt("emptyShelf")}</p>`}
- <h2 class="sec">📺 ${rt("watchVideo")}</h2><p class="sec-sub">${rt("watchSub")}</p>${ytBtns(true)}<h2 class="sec">${rt("demoNovel")}</h2><p class="sec-sub">${rt("demoNovelSub")}</p>
+ <h2 class="sec">📺 ${rt("watchVideo")}</h2><p class="sec-sub">${rt("watchSub")}</p>${ytBtns(true)}${audioHtml()}<h2 class="sec">${rt("demoNovel")}</h2><p class="sec-sub">${rt("demoNovelSub")}</p>
  <p><button class="btn amber" type="button" data-reader-open="novel">${rt("openReader")}</button></p>
  <div id="novelSlot">${novelOpen?novelHtml():""}</div>
  <h2 class="sec">${rt("demoComic")}</h2><p class="sec-sub">${rt("demoComicSub")}</p>
  <p><button class="btn amber" type="button" data-reader-open="comic">${rt("openComic")}</button></p>
  <div id="comicSlot">${comicOpen?comicHtml():""}</div>
  <div class="reader-grid" style="margin-top:1rem">
-  <div class="reader-card"><h3>🎧 ${rt("audio")}</h3><p>${rt("audioPrep")}</p><button class="tool-btn" type="button" disabled>${rt("audio")}・${t("stPrep").split("・")[0]}</button></div>
+  <div class="reader-card"><h3>🎧 ${rt("audio")}</h3><p>${rt("audioBook")}・${rt("audioSub")}</p><a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#/audio">${rt("audioPlay")} ▶</a></div>
   <div class="reader-card"><h3>📺 ${rt("tv")}</h3><p>${rt("tvPrep")}</p><a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://ai-virtual-tv-network-hk.pages.dev/#smartread" target="_blank" rel="noopener">AI 電視網絡 HK ↗</a></div>
   <div class="reader-card"><h3>⏰ ${rt("early")}</h3><p>${rt("earlyPrep")}</p><span class="badge free">${rt("early")}</span></div>
  </div>
@@ -1678,7 +1734,7 @@ function renderReader(){
  ${filterBarHtml(list.length,"reader")}
  <div class="reader-grid">${list.length?list.map(b=>bookCard(b)).join(""):`<p class="shelf-note">${t("noResult")}</p>`}</div>`;
  el.querySelectorAll("[data-zone]").forEach(b=>b.addEventListener("click",()=>{readerZone=b.dataset.zone;renderReader();}));
- bindFilterBar(el,renderReader);
+ bindFilterBar(el,renderReader); bindAudio(el);
  el.querySelectorAll("[data-reader-open]").forEach(b=>b.addEventListener("click",()=>{
    openPro(b.dataset.readerOpen==="novel"?"novel":"comic");}));
  el.querySelectorAll("[data-novel]").forEach(b=>b.addEventListener("click",()=>{
@@ -1795,7 +1851,8 @@ function routeFromHash(h){
   h=h||location.hash;
   const m=h.match(/^#\/(home|library|free|lines|links|reader)$/);
   if(m){showTab(m[1],false);return;}
-  const r=h.match(/^#\/reader\/(novel|comic)$/);
+  if(h==="#/audio"){showTab("reader",false);setTimeout(()=>{const z=document.querySelector("#audioZone");if(z)z.scrollIntoView({behavior:"smooth"})},60);return;}
+   const r=h.match(/^#\/reader\/(novel|comic)$/);
   if(r){showTab("reader",false);openPro(r[1]);return;}
   const rd=h.match(/^#\/read\/([a-z0-9-]+)$/);
   if(rd&&BOOK_PAGES[rd[1]]){showTab("library",false);openPro("book",rd[1]);return;}
